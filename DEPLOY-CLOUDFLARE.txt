@@ -1,0 +1,12 @@
+CLOUDFLARE PAGES
+
+Untuk deploy repository GitHub ini:
+1. Masuk ke Cloudflare Dashboard > Workers & Pages.
+2. Create application > Pages > Connect to Git.
+3. Pilih repository MASTER-LBKB.
+4. Framework preset: None.
+5. Build command: kosongkan.
+6. Build output directory: / (root).
+7. Deploy.
+
+Catatan: versi prototipe menyimpan data di browser lokal. Integrasi Supabase dan pengaturan autentikasi harus selesai sebelum digunakan untuk data operasional nyata.
