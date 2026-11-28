@@ -146,7 +146,74 @@ async function checkLegacyData(){
     if(rows.length){window.__legacyRows=rows;$('legacyMigration').classList.remove('hidden');$('migrationStatus').textContent=` ${rows.length.toLocaleString('id-ID')} baris ditemukan.`;}
   }catch(e){console.warn('Pemeriksaan data lokal lama:',e);}
 }
-$('migrateLegacy').onclick=async()=>{const rows=window.__legacyRows||[];if(!rows.length)return;const b=$('migrateLegacy');b.disabled=true;b.textContent='Mengirim...';try{await putMany(rows);await reload();$('legacyMigration').classList.add('hidden');window.__legacyRows=[];toast('Migrasi selesai. Data lama sudah disalin ke Supabase; salinan browser tidak dihapus.');}catch(e){toast('Migrasi gagal: '+e.message);b.disabled=false;b.textContent='Coba migrasikan lagi';}};
+$('migrateLegacy').onclick=async()=>{
+  const rows=window.__legacyRows||[];
+  if(!rows.length)return;
+  if(!currentRoomId){toast('Pilih kamar tujuan terlebih dahulu.');return;}
+  const b=$('migrateLegacy'),status=$('migrationStatus');
+  const BATCH_SIZE=500, PAGE_SIZE=1000;
+  b.disabled=true;b.textContent='Menyiapkan...';
+  try{
+    // Pastikan semua periode tersedia sebelum mengirim baris.
+    const periods=[...new Set(rows.map(r=>String(r.period||'')).filter(p=>/^\\d{6}$/.test(p)))];
+    if(periods.length){
+      const {data:periodData,error:periodError}=await supabase.from('periode').select('blth').in('blth',periods);
+      if(periodError)throw periodError;
+      const havePeriods=new Set((periodData||[]).map(x=>String(x.blth)));
+      const missing=periods.filter(p=>!havePeriods.has(p));
+      if(missing.length){const {error}=await supabase.from('periode').insert(missing.map(blth=>({blth})));if(error)throw error;}
+    }
+
+    // Ambil kunci data yang sudah ada agar migrasi ulang aman dan tidak menggandakan baris.
+    b.textContent='Memeriksa data...';
+    const existingKeys=new Set();
+    for(let from=0;;from+=PAGE_SIZE){
+      const {data,error}=await supabase.from('hasil_baca').select('blth,idpel,kdbaca')
+        .eq('room_id',currentRoomId).order('id').range(from,from+PAGE_SIZE-1);
+      if(error)throw error;
+      for(const r of (data||[]))existingKeys.add(`${String(r.blth||'')}|${String(r.idpel||'').trim()}|${String(r.kdbaca||'').trim().toUpperCase()}`);
+      if(!data||data.length<PAGE_SIZE)break;
+    }
+
+    const uniqueRows=[],seenLocal=new Set();
+    for(const r of rows){
+      const key=`${String(r.period||'')}|${String(r.idpel||'').trim()}|${String(r.kdbaca||'').trim().toUpperCase()}`;
+      if(!r.idpel||!/^\\d{6}$/.test(String(r.period||''))||seenLocal.has(key)||existingKeys.has(key))continue;
+      seenLocal.add(key);
+      uniqueRows.push({
+        blth:r.period,idpel:r.idpel,nomor:r.nomor??null,nama:r.nama||null,alamat:r.alamat||null,
+        tarif:r.tarif||null,daya:r.daya===''?null:r.daya,kdbaca:r.kdbaca||null,
+        kode_rbm:r.kodeRbm||null,petugas:r.staff||null,nama_petugas:r.staffName||null,
+        status_petugas:r.staffStatus||null,tglbaca:r.tglbaca||null,
+        stan_meter:r.stanMeter===''?null:r.stanMeter,stan_baca:r.stanBaca===''?null:r.stanBaca,
+        pemkwh:r.pemkwh===''?null:r.pemkwh,jamnyala:r.jamnyala===''?null:r.jamnyala,
+        room_id:currentRoomId
+      });
+    }
+
+    const total=uniqueRows.length;
+    let sent=0;
+    if(total===0){status.textContent=' Semua baris lokal sudah ada di Supabase.';}
+    for(let i=0;i<total;i+=BATCH_SIZE){
+      const batch=uniqueRows.slice(i,i+BATCH_SIZE);
+      const {error}=await supabase.from('hasil_baca').insert(batch);
+      if(error)throw error;
+      sent+=batch.length;
+      status.textContent=` ${sent.toLocaleString('id-ID')} / ${total.toLocaleString('id-ID')} baris baru terkirim.`;
+      b.textContent=`Mengirim ${Math.round(sent/Math.max(total,1)*100)}%`;
+    }
+    await reload();
+    $('legacyMigration').classList.add('hidden');
+    window.__legacyRows=[];
+    toast(`Migrasi selesai. ${sent.toLocaleString('id-ID')} baris baru disalin ke Supabase. Data lokal tetap disimpan.`);
+  }catch(e){
+    status.textContent=' Migrasi terhenti. Klik ulang untuk melanjutkan; baris yang sudah masuk akan dilewati.';
+    toast('Migrasi gagal: '+(e.message||e));
+    b.disabled=false;b.textContent='Lanjutkan migrasi';
+  }finally{
+    if($('legacyMigration').classList.contains('hidden')){b.disabled=false;b.textContent='Migrasikan data lama';}
+  }
+};
 async function loadRooms(){
   const {data,error}=await supabase.from('lbkb_kamar').select('id,nama_kamar,rumah_id,user_id').order('nama_kamar');
   if(error)throw error;rooms=data||[];
