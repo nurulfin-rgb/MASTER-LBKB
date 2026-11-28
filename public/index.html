@@ -12,7 +12,7 @@
 .authscreen{position:fixed;inset:0;background:#eef3f8;z-index:100;display:grid;place-items:center;padding:18px}.authcard{background:#fff;width:min(100%,430px);padding:28px;border:1px solid #dbe4ef;border-radius:16px;box-shadow:0 15px 45px #17324f18}.authcard h1{margin:0 0 5px;color:#12345a}.authcard p{color:#64748b;margin:0 0 18px}.authcard input{width:100%;margin:6px 0 12px}.authswitch{display:flex;gap:8px;margin-bottom:16px}.authswitch button{flex:1}.topright{display:flex;align-items:center;gap:10px}.roomselect{max-width:220px}.autherror{color:#b91c1c;font-size:12px;min-height:18px;margin:8px 0}
 </style></head>
 <body>
-<div id="authScreen" class="authscreen"><div class="authcard"><h1>MASTER LBKB</h1><p>Masuk menggunakan akun Supabase. Tidak menggunakan PIN.</p><div class="authswitch"><button class="btn" id="authLoginTab">Masuk</button><button class="btn secondary" id="authSignupTab">Daftar</button></div><form id="authForm"><label>EMAIL</label><input class="field" id="authEmail" type="email" autocomplete="username" required style="width:100%"><label>PASSWORD</label><input class="field" id="authPassword" type="password" autocomplete="current-password" minlength="6" required style="width:100%"><label id="authNameLabel" class="hidden">NAMA</label><input class="field hidden" id="authName" type="text" placeholder="Nama pengguna" style="width:100%"><button class="btn" id="authSubmit" type="submit" style="width:100%">MASUK</button><div id="authError" class="autherror"></div></form></div></div>
+<div id="authScreen" class="authscreen"><div class="authcard"><h1>MASTER LBKB</h1><p>Masuk menggunakan akun Supabase. Tidak menggunakan PIN.</p><div class="authswitch"><button class="btn" id="authLoginTab">Masuk</button><button class="btn secondary" id="authSignupTab">Daftar</button></div><form id="authForm"><label>EMAIL</label><input class="field" id="authEmail" type="email" autocomplete="username" required style="width:100%"><label>PASSWORD</label><input class="field" id="authPassword" type="password" autocomplete="current-password" minlength="6" required style="width:100%"><label id="authNameLabel" class="hidden">NAMA</label><input class="field hidden" id="authName" type="text" placeholder="Nama pengguna" style="width:100%"><button class="btn" id="authSubmit" type="submit" style="width:100%">MASUK</button><button type="button" class="btn secondary" id="forgotPassword" style="width:100%;margin-top:8px">LUPA PASSWORD?</button><div id="authError" class="autherror"></div></form><form id="recoveryForm" class="hidden"><p>TAUTAN PEMULIHAN BERHASIL DIBUKA. Silakan buat password baru.</p><label>PASSWORD BARU</label><input class="field" id="newPassword" type="password" minlength="6" required style="width:100%"><label>ULANGI PASSWORD BARU</label><input class="field" id="confirmPassword" type="password" minlength="6" required style="width:100%"><button class="btn" type="submit" style="width:100%">SIMPAN PASSWORD BARU</button><div id="recoveryError" class="autherror"></div></form></div></div>
 <div class="app"><aside class="sidebar"><div class="brand">MASTER LBKB<small>REKAP HASIL BACA</small></div><button class="navbtn active" data-page="data"><span>▦</span> DATA</button><button class="navbtn" data-page="rekap"><span>▥</span> REKAP</button><button class="navbtn" data-page="monitoring"><span>◷</span> MONITORING</button><div style="margin-top:30px;padding:0 12px;font-size:11px;color:#bfdbfe;line-height:1.6">Versi awal<br>Sinkronisasi Supabase<br><span id="dbcount">0 baris tersimpan</span></div></aside><main class="main"><header class="top"><strong id="topTitle">DATA</strong><div class="topright"><select id="roomSelect" class="field roomselect hidden" aria-label="Pilih kamar"></select><span class="status" id="dbStatus">Menghubungkan...</span><button class="btn secondary" id="refreshCloud">Muat ulang</button><button class="btn secondary" id="logoutBtn">Keluar</button></div></header><div class="content">
 <div id="legacyMigration" class="notice hidden"><b>Data lokal lama ditemukan.</b> Data ini masih tersimpan di browser ini. Pilih kamar tujuan, lalu klik Migrasikan agar salinannya masuk ke Supabase. <button class="btn" id="migrateLegacy" style="margin-left:8px">Migrasikan data lama</button><span id="migrationStatus" class="small"></span></div>
 <section id="page-data"><div class="pagehead"><div><h1>DATA</h1><div class="sub">Impor dan kelola hasil baca berdasarkan periode.</div></div><button class="btn" id="openImport">＋ INPUT DATA</button></div><div class="tabs"><button class="tab active" data-tab="hasil">HASIL INPUT</button><button class="tab" data-tab="input">PETUNJUK INPUT</button></div>
@@ -178,7 +178,37 @@ async function startApp(session){
   await loadRooms();await reload();await checkLegacyData();
   let opts='<option value="">Semua Kode</option>'+Object.entries(CODE_DESC).map(([k,v])=>`<option value="${k}">${k} - ${v}</option>`).join('');$('codeFilter').innerHTML=opts;$('progressCodeFilter').innerHTML=opts;
 }
-$('authLoginTab').onclick=()=>setAuthMode('login');$('authSignupTab').onclick=()=>setAuthMode('signup');
+$('authLoginTab').onclick=()=>{ $('recoveryForm').classList.add('hidden'); $('authForm').classList.remove('hidden'); setAuthMode('login'); };
+$('authSignupTab').onclick=()=>{ $('recoveryForm').classList.add('hidden'); $('authForm').classList.remove('hidden'); setAuthMode('signup'); };
+$('forgotPassword').onclick=async()=>{
+  const email=$('authEmail').value.trim();
+  if(!email){$('authError').textContent='Masukkan email terlebih dahulu.';return;}
+  const b=$('forgotPassword');b.disabled=true;$('authError').textContent='Mengirim tautan pemulihan...';
+  try{
+    const redirectTo=window.location.origin+window.location.pathname;
+    const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo});
+    if(error)throw error;
+    $('authError').textContent='Tautan reset password telah dikirim. Buka email terbaru dan klik tautannya.';
+  }catch(err){$('authError').textContent=err.message||'Gagal mengirim tautan reset.';}
+  finally{b.disabled=false;}
+};
+$('recoveryForm').onsubmit=async e=>{
+  e.preventDefault();
+  const password=$('newPassword').value,confirmPassword=$('confirmPassword').value;
+  if(password.length<6){$('recoveryError').textContent='Password minimal 6 karakter.';return;}
+  if(password!==confirmPassword){$('recoveryError').textContent='Kedua password tidak sama.';return;}
+  const b=$('recoveryForm').querySelector('button[type="submit"]');b.disabled=true;$('recoveryError').textContent='Menyimpan password...';
+  try{
+    const {error}=await supabase.auth.updateUser({password});
+    if(error)throw error;
+    await supabase.auth.signOut();
+    $('recoveryForm').classList.add('hidden');$('authForm').classList.remove('hidden');$('recoveryError').textContent='';
+    $('authError').textContent='Password berhasil diperbarui. Silakan masuk menggunakan password baru.';
+    $('newPassword').value='';$('confirmPassword').value='';setAuthMode('login');
+  }catch(err){$('recoveryError').textContent=err.message||'Gagal menyimpan password.';}
+  finally{b.disabled=false;}
+};
+
 $('authForm').onsubmit=async e=>{e.preventDefault();const email=$('authEmail').value.trim(),password=$('authPassword').value,btn=$('authSubmit');btn.disabled=true;$('authError').textContent='Memproses...';try{
  if(authMode==='login'){const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;await startApp(data.session);}
  else {const {data,error}=await supabase.auth.signUp({email,password,options:{data:{nama:$('authName').value.trim()}}});if(error)throw error;if(!data.session){$('authError').textContent='Pendaftaran berhasil. Periksa email untuk konfirmasi, lalu masuk.';return;}await startApp(data.session);}
@@ -186,5 +216,5 @@ $('authForm').onsubmit=async e=>{e.preventDefault();const email=$('authEmail').v
 $('logoutBtn').onclick=async()=>{await supabase.auth.signOut();currentUser=null;currentRoomId=null;allRows=[];showAuth();};
 $('refreshCloud').onclick=async()=>{try{await reload();toast('Data berhasil dimuat ulang dari Supabase.')}catch(e){toast('Gagal memuat: '+e.message)}};
 $('roomSelect').onchange=async()=>{currentRoomId=$('roomSelect').value;try{await reload()}catch(e){toast(e.message)}};
-(async()=>{try{await openDB();setAuthMode('login');const {data:{session}}=await supabase.auth.getSession();if(session){try{await startApp(session)}catch(e){$('authError').textContent=e.message;await showAuth();}}else await showAuth();}catch(e){$('authError').textContent=e.message;await showAuth();$('dbStatus').textContent='Konfigurasi Supabase belum lengkap';} })();
+(async()=>{try{await openDB();setAuthMode('login');supabase.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){$('authScreen').classList.remove('hidden');$('authForm').classList.add('hidden');$('recoveryForm').classList.remove('hidden');$('recoveryError').textContent='';}});const {data:{session}}=await supabase.auth.getSession();if(session){try{await startApp(session)}catch(e){$('authError').textContent=e.message;await showAuth();}}else await showAuth();}catch(e){$('authError').textContent=e.message;await showAuth();$('dbStatus').textContent='Konfigurasi Supabase belum lengkap';} })();
 </script></body></html>
