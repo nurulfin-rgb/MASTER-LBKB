@@ -23,3 +23,4 @@ Buka `index.html` di browser modern. Prototipe ini menyimpan data di IndexedDB p
 File `supabase/schema.sql` berisi skema database dan master kode/petugas. Jalankan di SQL Editor pada project Supabase khusus MASTER LBKB setelah project disiapkan. Kebijakan akses data perlu disesuaikan dengan sistem login sebelum aplikasi dipublikasikan untuk penggunaan data nyata.
 
 **Keamanan:** jangan pernah memasukkan `service_role key`, password database, atau data pelanggan asli ke repository GitHub Public.
+Trigger deployment MASTER LBKB lokal
