@@ -148,9 +148,14 @@ $('migrateLegacy').onclick=async()=>{const rows=window.__legacyRows||[];if(!rows
 async function loadRooms(){
   const {data,error}=await supabase.from('lbkb_kamar').select('id,nama_kamar,rumah_id,user_id').order('nama_kamar');
   if(error)throw error;rooms=data||[];
-  const sel=$('roomSelect');sel.innerHTML=rooms.map(r=>`<option value="${esc(r.id)}">${esc(r.nama_kamar)}</option>`).join('');
-  if(!rooms.length){sel.classList.add('hidden');throw new Error('Akun ini belum memiliki kamar. Minta pemilik rumah menetapkan akun ke kamar terlebih dahulu.');}
-  sel.classList.remove('hidden');currentRoomId=sel.value;
+  const sel=$('roomSelect');
+  sel.innerHTML=rooms.map(r=>`<option value="${esc(r.id)}">${esc(r.nama_kamar)}</option>`).join('');
+  if(!rooms.length){sel.classList.add('hidden');throw new Error('Akun ini belum memiliki kamar. Hubungi pemilik aplikasi.');}
+  currentRoomId=rooms[0].id;sel.value=currentRoomId;
+  // Penghuni langsung masuk ke kamar miliknya; pemilik dapat memilih kamar
+  // jika RLS mengizinkan pemilik melihat beberapa kamar.
+  const isOwner=document.getElementById('dbStatus').textContent.includes('• pemilik');
+  if(isOwner&&rooms.length>1)sel.classList.remove('hidden');else sel.classList.add('hidden');
 }
 async function showAuth(){ $('authScreen').classList.remove('hidden'); $('roomSelect').classList.add('hidden'); }
 function setAuthMode(mode){authMode=mode;$('authLoginTab').classList.toggle('secondary',mode!=='login');$('authSignupTab').classList.toggle('secondary',mode!=='signup');$('authNameLabel').classList.toggle('hidden',mode!=='signup');$('authName').classList.toggle('hidden',mode!=='signup');$('authSubmit').textContent=mode==='login'?'MASUK':'BUAT AKUN';$('authPassword').autocomplete=mode==='login'?'current-password':'new-password';$('authError').textContent='';}
@@ -159,7 +164,16 @@ async function startApp(session){
   const {data:profile,error:profileError}=await supabase.from('lbkb_profil').select('user_id,nama,peran').eq('user_id',currentUser.id).maybeSingle();
   if(profileError)throw profileError;
   let activeProfile=profile;
-  if(!activeProfile){const {error:insertProfileError}=await supabase.from('lbkb_profil').insert({user_id:currentUser.id,nama:currentUser.user_metadata?.nama||currentUser.email.split('@')[0],peran:'penghuni'});if(insertProfileError)throw insertProfileError;const {data:createdProfile,error:readCreatedError}=await supabase.from('lbkb_profil').select('user_id,nama,peran').eq('user_id',currentUser.id).single();if(readCreatedError)throw readCreatedError;activeProfile=createdProfile;}
+  const accountName=(currentUser.user_metadata?.nama||currentUser.email.split('@')[0]).trim();
+  if(!activeProfile){
+    const {error:insertProfileError}=await supabase.from('lbkb_profil').insert({user_id:currentUser.id,nama:accountName,peran:'penghuni'});
+    if(insertProfileError)throw insertProfileError;
+    const {data:createdProfile,error:readCreatedError}=await supabase.from('lbkb_profil').select('user_id,nama,peran').eq('user_id',currentUser.id).single();
+    if(readCreatedError)throw readCreatedError;activeProfile=createdProfile;
+  }else if(!activeProfile.nama&&accountName){
+    const {data:updatedProfile,error:updateProfileError}=await supabase.from('lbkb_profil').update({nama:accountName}).eq('user_id',currentUser.id).select('user_id,nama,peran').single();
+    if(updateProfileError)throw updateProfileError;activeProfile=updatedProfile;
+  }
   $('authScreen').classList.add('hidden');$('dbStatus').textContent=`${activeProfile.nama||currentUser.email} • ${activeProfile.peran}`;
   await loadRooms();await reload();await checkLegacyData();
   let opts='<option value="">Semua Kode</option>'+Object.entries(CODE_DESC).map(([k,v])=>`<option value="${k}">${k} - ${v}</option>`).join('');$('codeFilter').innerHTML=opts;$('progressCodeFilter').innerHTML=opts;
