@@ -40,9 +40,19 @@ async function openDB(){
 }
 async function getAll(){
   if(!currentRoomId) return [];
-  const {data,error}=await supabase.from('hasil_baca').select('*').eq('room_id',currentRoomId).order('blth').order('idpel');
-  if(error) throw error;
-  return (data||[]).map(r=>({key:String(r.id),period:String(r.blth||''),nomor:r.nomor,idpel:r.idpel,blth:String(r.blth||''),nama:r.nama||'',alamat:r.alamat||'',tarif:r.tarif||'',daya:r.daya,kdbaca:String(r.kdbaca||'').toUpperCase(),kodeRbm:r.kode_rbm||'',tglbaca:r.tglbaca,stanMeter:r.stan_meter,stanBaca:r.stan_baca,pemkwh:r.pemkwh,jamnyala:r.jamnyala,staff:r.petugas||'',staffName:r.nama_petugas||'',staffStatus:r.status_petugas||'',room_id:r.room_id,dbid:r.id}));
+  // Supabase membatasi hasil satu permintaan (umumnya 1.000 baris).
+  // Ambil bertahap sampai seluruh data kamar selesai dibaca.
+  const PAGE=1000, dataAll=[];
+  for(let from=0;;from+=PAGE){
+    const {data,error}=await supabase.from('hasil_baca').select('*')
+      .eq('room_id',currentRoomId).order('id',{ascending:true})
+      .range(from,from+PAGE-1);
+    if(error) throw error;
+    const batch=data||[];
+    dataAll.push(...batch);
+    if(batch.length<PAGE) break;
+  }
+  return dataAll.map(r=>({key:String(r.id),period:String(r.blth||''),nomor:r.nomor,idpel:r.idpel,blth:String(r.blth||''),nama:r.nama||'',alamat:r.alamat||'',tarif:r.tarif||'',daya:r.daya,kdbaca:String(r.kdbaca||'').toUpperCase(),kodeRbm:r.kode_rbm||'',tglbaca:r.tglbaca,stanMeter:r.stan_meter,stanBaca:r.stan_baca,pemkwh:r.pemkwh,jamnyala:r.jamnyala,staff:r.petugas||'',staffName:r.nama_petugas||'',staffStatus:r.status_petugas||'',room_id:r.room_id,dbid:r.id}));
 }
 async function putMany(rows){
   if(!currentRoomId) throw new Error('Pilih kamar terlebih dahulu.');
@@ -155,7 +165,7 @@ $('migrateLegacy').onclick=async()=>{
   b.disabled=true;b.textContent='Menyiapkan...';
   try{
     // Pastikan semua periode tersedia sebelum mengirim baris.
-    const periods=[...new Set(rows.map(r=>String(r.period||'')).filter(p=>/^\\d{6}$/.test(p)))];
+    const periods=[...new Set(rows.map(r=>String(r.period||'')).filter(p=>/^\d{6}$/.test(p)))];
     if(periods.length){
       const {data:periodData,error:periodError}=await supabase.from('periode').select('blth').in('blth',periods);
       if(periodError)throw periodError;
@@ -178,7 +188,7 @@ $('migrateLegacy').onclick=async()=>{
     const uniqueRows=[],seenLocal=new Set();
     for(const r of rows){
       const key=`${String(r.period||'')}|${String(r.idpel||'').trim()}|${String(r.kdbaca||'').trim().toUpperCase()}`;
-      if(!r.idpel||!/^\\d{6}$/.test(String(r.period||''))||seenLocal.has(key)||existingKeys.has(key))continue;
+      if(!r.idpel||!/^\d{6}$/.test(String(r.period||''))||seenLocal.has(key)||existingKeys.has(key))continue;
       seenLocal.add(key);
       uniqueRows.push({
         blth:r.period,idpel:r.idpel,nomor:r.nomor??null,nama:r.nama||null,alamat:r.alamat||null,
