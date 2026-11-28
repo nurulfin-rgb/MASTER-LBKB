@@ -166,15 +166,23 @@ async function startApp(session){
   const {data:profile,error:profileError}=await supabase.from('lbkb_profil').select('user_id,nama,peran').eq('user_id',currentUser.id).maybeSingle();
   if(profileError)throw profileError;
   let activeProfile=profile;
-  const accountName=(currentUser.user_metadata?.nama||currentUser.email.split('@')[0]).trim();
+  const OWNER_ID='0cb26377-1514-4cf3-8aaa-ee3e6f96f853';
+  const isOwner=currentUser.id===OWNER_ID;
+  const accountName=(currentUser.user_metadata?.nama||((currentUser.email||'').split('@')[0])).trim();
   if(!activeProfile){
-    const {error:insertProfileError}=await supabase.from('lbkb_profil').insert({user_id:currentUser.id,nama:accountName,peran:'penghuni'});
-    if(insertProfileError)throw insertProfileError;
+    // Profil pemilik dibuat sebagai pemilik; akun pendaftar biasa sebagai penghuni.
+    const role=isOwner?'pemilik':'penghuni';
+    const {error:insertProfileError}=await supabase.from('lbkb_profil').insert({user_id:currentUser.id,nama:accountName,peran:role});
+    if(insertProfileError)throw new Error('Profil akun belum dapat dibuat oleh aturan keamanan Supabase (lbkb_profil). Jalankan SQL perbaikan policy profil yang disertakan, lalu login kembali. Detail: '+insertProfileError.message);
     const {data:createdProfile,error:readCreatedError}=await supabase.from('lbkb_profil').select('user_id,nama,peran').eq('user_id',currentUser.id).single();
     if(readCreatedError)throw readCreatedError;activeProfile=createdProfile;
-  }else if(!activeProfile.nama&&accountName){
-    const {data:updatedProfile,error:updateProfileError}=await supabase.from('lbkb_profil').update({nama:accountName}).eq('user_id',currentUser.id).select('user_id,nama,peran').single();
-    if(updateProfileError)throw updateProfileError;activeProfile=updatedProfile;
+  }else if((isOwner&&activeProfile.peran!=='pemilik')||(!activeProfile.nama&&accountName)){
+    const changes={};
+    if(isOwner&&activeProfile.peran!=='pemilik')changes.peran='pemilik';
+    if(!activeProfile.nama&&accountName)changes.nama=accountName;
+    const {data:updatedProfile,error:updateProfileError}=await supabase.from('lbkb_profil').update(changes).eq('user_id',currentUser.id).select('user_id,nama,peran').single();
+    if(updateProfileError)throw new Error('Profil ditemukan, tetapi belum dapat diperbarui oleh aturan keamanan Supabase (lbkb_profil). Jalankan SQL perbaikan policy profil yang disertakan. Detail: '+updateProfileError.message);
+    activeProfile=updatedProfile;
   }
   $('authScreen').classList.add('hidden');$('dbStatus').textContent=`${activeProfile.nama||currentUser.email} • ${activeProfile.peran}`;
   await loadRooms();await reload();await checkLegacyData();
