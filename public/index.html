@@ -10,18 +10,19 @@
 
 .topright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .excel-th{display:flex;align-items:center;gap:6px}.excel-filter-btn{border:1px solid #cbd5e1;background:#fff;color:#475569;border-radius:4px;padding:1px 5px;font-size:10px;cursor:pointer;line-height:1.5}.excel-filter-btn.active{background:#dbeafe;border-color:#60a5fa;color:#1d4ed8}.excel-filter-tools{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin:0 0 10px}.excel-filter-tools .small{color:var(--muted)}.excel-filter-popup{position:fixed;z-index:1000;width:260px;max-height:360px;overflow:hidden;background:#fff;border:1px solid #cbd5e1;border-radius:9px;box-shadow:0 12px 30px #0f172a30;padding:12px}.excel-filter-popup input[type=search]{width:100%;margin:0 0 8px}.excel-filter-options{max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:5px}.excel-filter-option{display:flex;align-items:center;gap:7px;padding:5px 3px;font-size:12px;font-weight:400;color:#334155}.excel-filter-option label{margin:0;font-weight:400;font-size:12px;cursor:pointer}.excel-filter-actions{display:flex;justify-content:space-between;gap:7px;margin-top:9px}.excel-filter-actions button{font-size:12px;padding:7px 9px}.excel-filter-popup .filter-count{font-size:11px;color:var(--muted);margin:5px 0}
-/* Tabel monitoring dibuat lebih rapat; lebar mengikuti isi kolom dan tetap bisa digeser horizontal. */
-#page-monitoring .tablewrap table.mon-table{width:max-content;min-width:100%;table-layout:auto}
-#page-monitoring .mon-table th,#page-monitoring .mon-table td{padding:7px 8px;white-space:nowrap}
-#page-monitoring .mon-table th{font-size:11px}
-#page-monitoring .mon-table td{font-size:11px}
-#page-monitoring .mon-table th:nth-child(1),#page-monitoring .mon-table td:nth-child(1){min-width:38px}
-#page-monitoring .mon-table th:nth-child(2),#page-monitoring .mon-table td:nth-child(2){min-width:108px}
-#page-monitoring .mon-table th:nth-child(3),#page-monitoring .mon-table td:nth-child(3){min-width:100px;max-width:145px}
-#page-monitoring .mon-table th:nth-child(4),#page-monitoring .mon-table td:nth-child(4){min-width:58px}
-#page-monitoring .mon-table th:nth-child(5),#page-monitoring .mon-table td:nth-child(5){min-width:62px}
-#page-monitoring .mon-table th:nth-child(6),#page-monitoring .mon-table td:nth-child(6){min-width:105px}
-#page-monitoring .mon-table th:nth-child(n+7),#page-monitoring .mon-table td:nth-child(n+7){min-width:58px}
+/* Tabel HASIL REKAP dan PROGRES: rapat, sesuai isi, tetap bisa scroll horizontal. */
+#page-monitoring .tablewrap table.mon-table{width:max-content;min-width:0;table-layout:auto}
+#page-monitoring .mon-table th,#page-monitoring .mon-table td{padding:5px 6px;white-space:nowrap;font-size:10.5px;min-width:0}
+#page-monitoring .mon-table th{font-size:10px}
+#page-monitoring .mon-table th:nth-child(1),#page-monitoring .mon-table td:nth-child(1){width:30px;max-width:34px}
+#page-monitoring .mon-table th:nth-child(2),#page-monitoring .mon-table td:nth-child(2){width:88px;max-width:92px}
+#page-monitoring .mon-table th:nth-child(3),#page-monitoring .mon-table td:nth-child(3){width:92px;max-width:105px;overflow:hidden;text-overflow:ellipsis}
+#page-monitoring .mon-table th:nth-child(4),#page-monitoring .mon-table td:nth-child(4){width:42px;max-width:48px}
+#page-monitoring .mon-table th:nth-child(5),#page-monitoring .mon-table td:nth-child(5){width:48px;max-width:54px}
+#page-monitoring .mon-table th:nth-child(6),#page-monitoring .mon-table td:nth-child(6){width:52px;max-width:60px}
+#page-monitoring .mon-table th:nth-child(7),#page-monitoring .mon-table td:nth-child(7){max-width:92px;overflow:hidden;text-overflow:ellipsis}
+#page-monitoring .mon-table th:nth-child(8),#page-monitoring .mon-table td:nth-child(8),#page-monitoring .mon-table th:nth-child(9),#page-monitoring .mon-table td:nth-child(9){width:58px;max-width:64px}
+#page-monitoring .mon-table .excel-th{gap:3px;min-width:0}#page-monitoring .mon-table .excel-th span{display:inline-block;max-width:76px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}#page-monitoring .mon-table .excel-filter-btn{padding:0 3px;font-size:9px;flex:0 0 auto}
 </style></head>
 <body>
 <div class="app"><aside class="sidebar"><div class="brand">MASTER LBKB<small>REKAP HASIL BACA</small></div><button class="navbtn active" data-page="data"><span>▦</span> DATA</button><button class="navbtn" data-page="rekap"><span>▥</span> REKAP</button><button class="navbtn" data-page="monitoring"><span>◷</span> MONITORING</button><div style="margin-top:30px;padding:0 12px;font-size:11px;color:#bfdbfe;line-height:1.6">Penyimpanan lokal<br>Tidak tersinkron antar-PC<br><span id="dbcount">0 baris tersimpan</span></div></aside><main class="main"><header class="top"><strong id="topTitle">DATA</strong><div class="topright"><span class="status" id="dbStatus">Penyimpanan lokal aktif</span><button class="btn secondary" id="backupData">Backup Data</button><button class="btn secondary" id="restoreDataBtn">Pulihkan Data</button><input id="restoreFile" type="file" accept=".json,application/json" class="hidden"><button class="btn secondary" id="refreshLocal">Muat ulang</button></div></header><div class="content">
@@ -191,6 +192,20 @@ function openExcelFilterPopup(field,button,rows){
  $('excelFilterClear').onclick=()=>{delete progressColumnFilters[field];closeExcelFilterPopup();monPage=1;renderMonitoring();};
  $('excelFilterApply').onclick=()=>{const chosen=[...options.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);if(chosen.length===vals.length||chosen.length===0)delete progressColumnFilters[field];else progressColumnFilters[field]=chosen;closeExcelFilterPopup();monPage=1;renderMonitoring();};
 }
+function previousAvailablePeriod(period){
+ const periods=[...new Set(allRows.map(r=>r.period).filter(Boolean))].sort();
+ const earlier=periods.filter(p=>p<period);
+ return earlier.length?earlier[earlier.length-1]:'';
+}
+function previousPeriodIndex(period){
+ const prior=previousAvailablePeriod(period),byId=new Map();
+ if(!prior)return byId;
+ for(const row of allRows){
+  if(row.period!==prior)continue;
+  byId.set(String(row.idpel).trim(),row);
+ }
+ return byId;
+}
 function renderMonitoring(){
  let p=$('periodMon').value,q=$('searchMon').value.toLowerCase();
  const isProgress=monMode==='progres';
@@ -205,7 +220,8 @@ function renderMonitoring(){
  let rows,progressAll=[];
  if(!isProgress){
   let code=$('codeFilter').value;
-  rows=allRows.filter(r=>r.period===p&&(!code||r.kdbaca===code)).map(r=>({...r,current:r,currentById:r,currentCode:r.kdbaca,status:'-'}));
+  const previousById=previousPeriodIndex(p);
+  rows=allRows.filter(r=>r.period===p&&(!code||r.kdbaca===code)).map(r=>({...r,current:r,currentById:r,previousById:previousById.get(String(r.idpel).trim())||null,currentCode:r.kdbaca,status:'-'}));
  }else{
   let prev=$('periodMonPrev').value,cur=$('periodMonCurrent').value,code=$('progressCodeFilter').value,st=$('statusFilter').value;
   progressAll=progressRows(prev,cur,code);
@@ -242,7 +258,7 @@ function exportMon(){
   let prev=$('periodMonPrev').value,cur=$('periodMonCurrent').value,code=$('progressCodeFilter').value,st=$('statusFilter').value;
   rows=progressRows(prev,cur,code).filter(r=>!st||r.status===st).filter(r=>{const t=$('jamNyalaMin').value.trim(),d=r.currentById||r.current||r.previous||r;return !t||(Number(d.jamnyala)>Number(t));}).filter(r=>applyProgressColumnFilters([r]).length).map(r=>detail(r,prev,cur));
  }else{
-  let p=$('periodMon').value;rows=allRows.filter(r=>r.period===p&&(!$('codeFilter').value||r.kdbaca===$('codeFilter').value)).map(r=>({...r,current:r,currentById:r,currentCode:r.kdbaca,status:'-'})).filter(r=>{const t=$('jamNyalaMin').value.trim(),d=r.current;return !t||(Number(d.jamnyala)>Number(t));}).filter(r=>applyProgressColumnFilters([r]).length).map(r=>detail(r,'',p));
+  let p=$('periodMon').value,previousById=previousPeriodIndex(p);rows=allRows.filter(r=>r.period===p&&(!$('codeFilter').value||r.kdbaca===$('codeFilter').value)).map(r=>({...r,current:r,currentById:r,previousById:previousById.get(String(r.idpel).trim())||null,currentCode:r.kdbaca,status:'-'})).filter(r=>{const t=$('jamNyalaMin').value.trim(),d=r.current;return !t||(Number(d.jamnyala)>Number(t));}).filter(r=>applyProgressColumnFilters([r]).length).map(r=>detail(r,previousAvailablePeriod(p),p));
  }
  downloadXlsx(`Monitoring_LBKB_${monMode==='progres'?$('periodMonPrev').value+'_ke_'+$('periodMonCurrent').value:$('periodMon').value}.xlsx`,rows,'Monitoring');
 }
@@ -251,7 +267,7 @@ $('excelFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d
 $('processImport').onclick=async()=>{if(!pendingRows.length)return;let b=$('processImport');b.disabled=true;b.textContent='Memproses...';try{await putMany(pendingRows);await reload();$('importModal').classList.add('hidden');$('excelFile').value='';pendingRows=[];toast('Impor selesai. Data tersimpan di PC ini.')}catch(e){toast('Impor gagal: '+e.message)}finally{b.disabled=false;b.textContent='Proses Impor'}};
 async function reload(){allRows=await getAll();refreshPeriods();renderData();if(activePage==='rekap')renderRekap();if(activePage==='monitoring')renderMonitoring()}
 $('openImport').onclick=()=>$('importModal').classList.remove('hidden');['closeImport','cancelImport'].forEach(id=>$(id).onclick=()=>$('importModal').classList.add('hidden'));document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>showPage(b.dataset.page));document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('tab-hasil').classList.toggle('hidden',b.dataset.tab!=='hasil');$('tab-input').classList.toggle('hidden',b.dataset.tab!=='input')});document.querySelectorAll('[data-mtab]').forEach(b=>b.onclick=()=>{monMode=b.dataset.mtab;monPage=1;document.querySelectorAll('[data-mtab]').forEach(x=>x.classList.toggle('active',x===b));renderMonitoring()});
-['periodData','searchData','pageSize'].forEach(id=>$(id).addEventListener('change',()=>{currentPage=1;renderData()}));$('searchData').addEventListener('input',()=>{currentPage=1;renderData()});$('periodRekap').onchange=renderRekap;['periodMon','codeFilter','periodMonPrev','periodMonCurrent','progressCodeFilter','statusFilter'].forEach(id=>$(id).onchange=()=>{monPage=1;renderMonitoring()});$('searchMon').oninput=()=>{monPage=1;renderMonitoring()};$('monHead').addEventListener('click',e=>{const btn=e.target.closest('[data-excel-filter]');if(!btn)return;let source;if(monMode==='progres'){source=progressRows($('periodMonPrev').value,$('periodMonCurrent').value,$('progressCodeFilter').value)}else{source=allRows.filter(r=>r.period===$('periodMon').value&&(!$('codeFilter').value||r.kdbaca===$('codeFilter').value)).map(r=>({...r,current:r,currentById:r,currentCode:r.kdbaca,status:'-'}));}openExcelFilterPopup(btn.dataset.excelFilter,btn,source);});$('clearProgressFilters').onclick=()=>{Object.keys(progressColumnFilters).forEach(k=>delete progressColumnFilters[k]);$('jamNyalaMin').value='';monPage=1;renderMonitoring()};$('jamNyalaMin').oninput=()=>{monPage=1;renderMonitoring()};$('prevPage').onclick=()=>{currentPage=Math.max(1,currentPage-1);renderData()};$('nextPage').onclick=()=>{currentPage++;renderData()};$('monPrev').onclick=()=>{monPage=Math.max(1,monPage-1);renderMonitoring()};$('monNext').onclick=()=>{monPage++;renderMonitoring()};$('downloadRekap').onclick=exportRekap;$('downloadMonitoring').onclick=exportMon;document.addEventListener('click',e=>{if($('excelFilterPopup')&&!e.target.closest('#excelFilterPopup')&&!e.target.closest('[data-excel-filter]'))closeExcelFilterPopup();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExcelFilterPopup();});
+['periodData','searchData','pageSize'].forEach(id=>$(id).addEventListener('change',()=>{currentPage=1;renderData()}));$('searchData').addEventListener('input',()=>{currentPage=1;renderData()});$('periodRekap').onchange=renderRekap;['periodMon','codeFilter','periodMonPrev','periodMonCurrent','progressCodeFilter','statusFilter'].forEach(id=>$(id).onchange=()=>{monPage=1;renderMonitoring()});$('searchMon').oninput=()=>{monPage=1;renderMonitoring()};$('monHead').addEventListener('click',e=>{const btn=e.target.closest('[data-excel-filter]');if(!btn)return;let source;if(monMode==='progres'){source=progressRows($('periodMonPrev').value,$('periodMonCurrent').value,$('progressCodeFilter').value)}else{const selectedPeriod=$('periodMon').value,previousById=previousPeriodIndex(selectedPeriod);source=allRows.filter(r=>r.period===selectedPeriod&&(!$('codeFilter').value||r.kdbaca===$('codeFilter').value)).map(r=>({...r,current:r,currentById:r,previousById:previousById.get(String(r.idpel).trim())||null,currentCode:r.kdbaca,status:'-'}));}openExcelFilterPopup(btn.dataset.excelFilter,btn,source);});$('clearProgressFilters').onclick=()=>{Object.keys(progressColumnFilters).forEach(k=>delete progressColumnFilters[k]);$('jamNyalaMin').value='';monPage=1;renderMonitoring()};$('jamNyalaMin').oninput=()=>{monPage=1;renderMonitoring()};$('prevPage').onclick=()=>{currentPage=Math.max(1,currentPage-1);renderData()};$('nextPage').onclick=()=>{currentPage++;renderData()};$('monPrev').onclick=()=>{monPage=Math.max(1,monPage-1);renderMonitoring()};$('monNext').onclick=()=>{monPage++;renderMonitoring()};$('downloadRekap').onclick=exportRekap;$('downloadMonitoring').onclick=exportMon;document.addEventListener('click',e=>{if($('excelFilterPopup')&&!e.target.closest('#excelFilterPopup')&&!e.target.closest('[data-excel-filter]'))closeExcelFilterPopup();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExcelFilterPopup();});
 $('deletePeriod').onclick=async()=>{let p=$('periodData').value;if(p&&confirm(`Hapus SELURUH data periode ${fmtPeriod(p)}? Tindakan ini tidak dapat dibatalkan.`)){try{await deletePeriod(p);await reload();toast('Seluruh data periode berhasil dihapus')}catch(e){toast('Gagal menghapus periode: '+e.message)}}};
 $('backupData').onclick=async()=>{try{await backupData()}catch(e){toast('Backup gagal: '+e.message)}};
 $('restoreDataBtn').onclick=()=>$('restoreFile').click();
