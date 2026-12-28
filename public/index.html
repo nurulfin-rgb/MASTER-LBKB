@@ -465,20 +465,19 @@ async function reload(){allRows=await getAll();refreshPeriods();renderData();if(
 $('openImport').onclick=()=>{$('excelFile').value='';$('importPreview').textContent='';$('processImport').disabled=true;$('importModal').classList.remove('hidden')};['closeImport','cancelImport'].forEach(id=>$(id).onclick=()=>$('importModal').classList.add('hidden'));document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{const target=b.dataset.page,wasPantauan=activePage==='pantauan';showPage(target);if(target==='pantauan')openPantauanSub('rekap',pantauanKind,'rekap','','',wasPantauan)});
  document.querySelectorAll('[data-ptnav]').forEach(b=>b.onclick=()=>{const alreadyPantauan=activePage==='pantauan';if(!alreadyPantauan)showPage('pantauan');openPantauanSub(b.dataset.ptnav,pantauanKind,'rekap','','',alreadyPantauan)});
  $('pantauanNavToggle').onclick=()=>{const sub=$('pantauanSubnav');sub.classList.toggle('collapsed');$('pantauanNavToggle').textContent=sub.classList.contains('collapsed')?'▸':'▾'};
- let sidebarMode='auto';
+ let sidebarMode='auto'; // 'auto' = mengikuti kursor tepi, 'locked' = terkunci terbuka
  const sidebarOpen=()=>!$('appShell').classList.contains('sidebar-collapsed');
- const setSidebar=(open)=>{const shell=$('appShell');shell.classList.toggle('sidebar-collapsed',!open);$('sidebarToggle').textContent=open?'‹':'›';$('sidebarToggle').setAttribute('aria-label','Sembunyikan/tampilkan sidebar');$('sidebarToggle').title='Sembunyikan/tampilkan sidebar • tepi kiri tetap aktif';};
- // Klik panah hanya mengubah posisi saat ini. Deteksi tepi kiri selalu aktif dan tidak pernah dikunci mati.
- $('sidebarToggle').onclick=()=>{sidebarMode='auto';setSidebar(!sidebarOpen());};
+ const setSidebar=(open)=>{const shell=$('appShell');shell.classList.toggle('sidebar-collapsed',!open);$('sidebarToggle').textContent=open?'‹':'›';$('sidebarToggle').setAttribute('aria-label',open?'Kunci/tutup sidebar':'Tampilkan dan kunci sidebar');$('sidebarToggle').title=open?'Klik untuk menutup dan mengaktifkan mode otomatis':'Klik untuk membuka dan mengunci sidebar';};
+ // Klik panah saat tertutup: buka dan kunci. Klik saat terbuka: tutup dan aktifkan mode otomatis.
+ $('sidebarToggle').onclick=()=>{if(sidebarOpen()){sidebarMode='auto';setSidebar(false);}else{sidebarMode='locked';setSidebar(true);}};
  const revealSidebar=()=>{if(sidebarMode==='auto'&&!sidebarOpen())setSidebar(true)};
  const hideSidebar=()=>{if(sidebarMode==='auto'&&sidebarOpen())setSidebar(false)};
  $('sidebarEdge').addEventListener('mouseenter',revealSidebar);
- $('sidebarEdge').addEventListener('mousemove',e=>{if(e.clientX<=1)revealSidebar();});
- // Tombol panah menutupi sebagian area tepi; gerakan pointer di sisi paling kiri tetap terdeteksi.
- document.addEventListener('mousemove',e=>{if(e.clientX<=1)revealSidebar();});
- // Jangan munculkan sidebar hanya karena kursor menyentuh tombol panah.
- // Sidebar hanya terbuka otomatis saat pointer mencapai 1 piksel paling kiri layar.
- $('appSidebar').addEventListener('mouseleave',e=>{if(e.clientX>12)hideSidebar()});
+ $('sidebarEdge').addEventListener('mousemove',e=>{if(e.clientX<=0)revealSidebar();});
+ // Pemicu otomatis hanya aktif pada tepi paling kiri layar, bukan pada tombol panah.
+ document.addEventListener('mousemove',e=>{if(e.clientX<=0)revealSidebar();});
+ // Jangan tutup sidebar saat pointer berpindah dari panel ke tombol panah.
+ $('appSidebar').addEventListener('mouseleave',e=>{if(e.relatedTarget===$('sidebarToggle')||$('sidebarToggle').contains(e.relatedTarget))return;if(e.clientX>0)hideSidebar()});
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){closeExcelFilterPopup();return;}
   const el=e.target;const editing=el&&(el.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));if(editing)return;
