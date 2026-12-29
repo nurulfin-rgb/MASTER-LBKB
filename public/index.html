@@ -78,6 +78,27 @@
 </section>
 <div class="footer">MASTER LBKB • Data disimpan lokal pada browser/perangkat ini. Lakukan Backup Data secara berkala agar data aman.</div></div></main></div>
 <div id="importModal" class="modal hidden"><div class="modalbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">INPUT DATA</h2><button class="btn secondary" id="closeImport">✕</button></div><p class="muted">Pilih satu atau beberapa file Excel (.xlsx) sumber hasil baca. Mendukung format REKAP KODE BACA dan MATRIX RBM.</p><div class="formgrid"><div><label>PERIODE IMPOR</label><select id="importPeriod" class="field" style="width:100%"><option value="auto">Otomatis dari BLTH</option></select></div><div><label>FILE EXCEL</label><input id="excelFile" type="file" accept=".xlsx,.xls" multiple class="field" style="width:100%"></div></div><div class="notice" style="margin-top:14px">Impor hanya menambahkan data yang belum tersimpan. Jika pasangan PERIODE + IDPEL + KDBACA sudah ada, data tersebut tidak ditambahkan ulang dan data lama tetap dipertahankan. Data baru pada periode yang sama tetap akan ditambahkan.</div><div id="importPreview" class="small muted" style="margin:12px 0"></div><div class="row" style="justify-content:flex-end"><button class="btn secondary" id="cancelImport">Batal</button><button class="btn" id="processImport" disabled>Proses Impor</button></div></div></div><div id="toast" class="toast hidden"></div>
+<!-- Wadah galeri ACMT: elemen ini harus berada di dalam body dan di luar tag script. -->
+<div id="lbkbAcmtGalleryModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="lbkbAcmtTitle">
+  <section class="lbkb-acmt-box">
+    <header class="lbkb-acmt-head">
+      <div>
+        <b id="lbkbAcmtTitle">GALERI FOTO ACMT</b>
+        <div id="lbkbAcmtSubtitle" class="lbkb-acmt-status"></div>
+      </div>
+      <button type="button" class="btn secondary" id="lbkbAcmtClose">TUTUP</button>
+    </header>
+    <div class="lbkb-acmt-body">
+      <div id="lbkbAcmtStatus" class="lbkb-acmt-status">Menunggu permintaan foto…</div>
+      <div id="lbkbAcmtGrid" class="lbkb-acmt-grid"></div>
+    </div>
+  </section>
+</div>
+<div id="lbkbAcmtViewer" class="lbkb-acmt-viewer hidden" role="dialog" aria-modal="true">
+  <button type="button" class="btn secondary" id="lbkbAcmtViewerClose">TUTUP</button>
+  <img id="lbkbAcmtViewerImage" alt="Foto ACMT ukuran besar">
+</div>
+
 <script>
 (function () {
 
@@ -599,15 +620,7 @@ loadPantauanSettings();
 (async()=>{try{await openDB();await reload();let opts='<option value="">Semua Kode</option>'+Object.entries(CODE_DESC).map(([k,v])=>`<option value="${k}">${k} - ${v}</option>`).join('');$('codeFilter').innerHTML=opts;$('progressCodeFilter').innerHTML=opts;$('dbStatus').textContent='Penyimpanan lokal aktif';}catch(e){$('dbStatus').textContent='Database lokal bermasalah';toast(e.message);console.error(e);}})();
 })();
 
-</script>
-<div id="lbkbAcmtGalleryModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="lbkbAcmtTitle">
- <div class="lbkb-acmt-box">
-  <div class="lbkb-acmt-head"><div><b id="lbkbAcmtTitle">GALERI FOTO ACMT</b><div id="lbkbAcmtSubtitle" style="font-size:12px;color:#64748b;margin-top:4px"></div></div><button type="button" class="btn secondary" id="lbkbAcmtClose">TUTUP</button></div>
-  <div class="lbkb-acmt-body"><div id="lbkbAcmtStatus" class="lbkb-acmt-status">Pilih periode untuk melihat foto.</div><div id="lbkbAcmtGrid" class="lbkb-acmt-grid"></div></div>
- </div>
-</div>
-<div id="lbkbAcmtViewer" class="lbkb-acmt-viewer hidden" role="dialog" aria-modal="true"><button type="button" class="btn secondary" id="lbkbAcmtViewerClose">TUTUP</button><img id="lbkbAcmtViewerImage" alt="Foto ACMT diperbesar"></div>
-<script>
+
 // INTEGRASI GALERI FOTO ACMT - MASTER LBKB (bridge terpisah dari MONITORING LPB)
 (()=>{
  const APP_ORIGIN='https://master-lbkb.ptps-sendangharjo01.workers.dev';
@@ -616,7 +629,7 @@ loadPantauanSettings();
  const modal=$g('lbkbAcmtGalleryModal'),grid=$g('lbkbAcmtGrid'),status=$g('lbkbAcmtStatus');
  let activeRequest='',activeIdpel='',activeBlth='';
  const send=(type,payload={})=>window.postMessage({channel:CHANNEL,direction:'APP_TO_BRIDGE',type,...payload},APP_ORIGIN);
- function showModal(idpel,blth){activeIdpel=String(idpel||'').trim();activeBlth=String(blth||'').trim();activeRequest=`${Date.now()}_${Math.random().toString(36).slice(2)}`;$g('lbkbAcmtTitle').textContent='GALERI FOTO ACMT';$g('lbkbAcmtSubtitle').textContent=`IDPEL ${activeIdpel} • BLTH ${activeBlth}`;grid.innerHTML='';status.textContent='Menghubungi tab ACMT…';modal.classList.remove('hidden');send('GET_GALLERY',{requestId:activeRequest,idpel:activeIdpel,blth:activeBlth});}
+ function showModal(idpel,blth){activeIdpel=String(idpel||'').trim();activeBlth=String(blth||'').trim();activeRequest=`${Date.now()}_${Math.random().toString(36).slice(2)}`;$g('lbkbAcmtTitle').textContent='GALERI FOTO ACMT';$g('lbkbAcmtSubtitle').textContent=`IDPEL ${activeIdpel} • BLTH ${activeBlth}`;grid.innerHTML='';status.textContent='Menghubungi tab ACMT…';modal.classList.remove('hidden');send('GET_GALLERY',{requestId:activeRequest,idpel:activeIdpel,blth:activeBlth,unitup:'51806',transaksiby:'51806.vendor'});}
  function closeModal(){modal.classList.add('hidden');grid.innerHTML='';activeRequest='';}
  function showViewer(src){$g('lbkbAcmtViewerImage').src=src;$g('lbkbAcmtViewer').classList.remove('hidden');}
  function closeViewer(){$g('lbkbAcmtViewer').classList.add('hidden');$g('lbkbAcmtViewerImage').removeAttribute('src');}
@@ -624,7 +637,7 @@ loadPantauanSettings();
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$g('lbkbAcmtViewer').classList.contains('hidden'))closeViewer();else if(!modal.classList.contains('hidden'))closeModal();}});
  // Delegasi klik: baris BLTH pada riwayat INFO PELANGGAN.
  $g('pantauanInfoRows').addEventListener('click',e=>{const b=e.target.closest('[data-acmt-blth]');if(!b)return;const blth=String(b.dataset.acmtBlth||'').replace(/[^0-9]/g,'').slice(0,6);if(!/^\d{6}$/.test(blth)){status.textContent='BLTH pada baris ini tidak valid.';return;}showModal(activeIdpelFromPage(),blth);});
- function activeIdpelFromPage(){const first=document.querySelector('#pantauanInfoHeader .pantauan-info-item b');return String(first?.textContent||'').replace(/\D/g,'').trim();}
+ function activeIdpelFromPage(){return String(document.querySelector('#pantauanInfoHeader .pantauan-info-item b')?.textContent||'').trim()||String(window.pantauanInfoId||'').trim();}
  window.addEventListener('message',e=>{if(e.origin!==APP_ORIGIN||e.data?.channel!==CHANNEL||e.data?.direction!=='BRIDGE_TO_APP')return;const d=e.data;if(d.requestId&&d.requestId!==activeRequest)return;if(d.type==='READY'){if(!modal.classList.contains('hidden'))status.textContent=d.message||'Tab ACMT siap.';return;}if(d.type==='OFFLINE'){if(!modal.classList.contains('hidden'))status.textContent=d.message||'Tab ACMT belum terhubung.';return;}if(d.type==='STATUS'){status.textContent=d.message||'Sedang mengambil foto…';return;}if(d.type==='ERROR'){status.textContent=d.message||'Terjadi kesalahan saat mengambil foto.';return;}if(d.type==='GALLERY'){grid.innerHTML='';status.textContent=d.message||'';if(!Array.isArray(d.photos)||!d.photos.length)return;d.photos.forEach((p,i)=>{if(String(p.idpel)!==activeIdpel||String(p.blth)!==activeBlth||!String(p.dataUrl||'').startsWith('data:image/'))return;const card=document.createElement('button');card.type='button';card.className='lbkb-acmt-photo';const img=document.createElement('img');img.src=p.dataUrl;img.alt=`Photo ${i+1}`;const label=document.createElement('span');label.textContent=`Photo ${i+1}`;card.append(img,label);card.addEventListener('click',()=>showViewer(p.dataUrl));grid.append(card);});if(!grid.children.length)status.textContent='Foto tidak ditemukan atau tidak dapat ditampilkan untuk IDPEL dan BLTH ini.';}});
 })();
 </script></body></html>
