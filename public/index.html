@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MASTER LBKB</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--navy:#12345a;--blue:#1769aa;--bg:#f3f6fa;--line:#e2e8f0;--muted:#64748b;--green:#15803d;--red:#b91c1c}*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:#172b43}.app{display:flex;min-height:100vh}.sidebar{width:238px;background:linear-gradient(180deg,#102f52,#174d7c);color:#fff;padding:22px 14px;flex-shrink:0;position:fixed;left:0;top:0;height:100vh;overflow-y:auto;transition:transform .22s ease,width .22s ease;z-index:30}.sidebar-toggle{position:fixed;left:238px;top:50%;transform:translateY(-50%);z-index:40;width:22px;height:58px;border:0;border-radius:0 9px 9px 0;background:#174d7c;color:#fff;cursor:pointer;font-size:17px;box-shadow:3px 0 8px #0f172a20;transition:left .22s ease}.app.sidebar-collapsed .sidebar{transform:translateX(-100%)}.app.sidebar-collapsed .sidebar-toggle{left:0}.sidebar-edge{position:fixed;left:0;top:0;width:1px;height:100vh;z-index:35;cursor:pointer;pointer-events:auto}.app.sidebar-collapsed .sidebar-edge{width:2px}.pantauan-nav-wrap{margin:3px 0}.pantauan-nav-row{display:flex;align-items:center;gap:2px}.pantauan-nav-row .navbtn{flex:1;margin:0}.pantauan-chevron{width:32px;height:40px;border:0;border-radius:7px;background:transparent;color:#dbeafe;cursor:pointer;font-size:17px}.pantauan-chevron:hover{background:#ffffff20;color:#fff}.pantauan-subnav{margin:3px 0 7px 42px;padding-left:10px;border-left:1px solid #ffffff55;display:grid;gap:3px}.pantauan-subnav button{border:0;background:transparent;color:#c7d9ec;text-align:left;padding:8px 9px;border-radius:7px;font-size:12px;cursor:pointer}.pantauan-subnav button:hover,.pantauan-subnav button.active{background:#ffffff20;color:#fff;font-weight:700}.pantauan-subnav.collapsed{display:none}.brand{font-size:21px;font-weight:800;letter-spacing:.5px;padding:4px 12px 24px}.brand small{display:block;font-size:11px;opacity:.7;font-weight:500;letter-spacing:1.5px;margin-top:4px}.navbtn{width:100%;border:0;background:transparent;color:#dbeafe;text-align:left;padding:12px 14px;border-radius:9px;margin:3px 0;cursor:pointer;font-weight:600}.navbtn.active,.navbtn:hover{background:#ffffff20;color:#fff}.navbtn span{display:inline-block;width:28px}.main{flex:1;min-width:0;margin-left:238px;transition:margin-left .22s ease}.app.sidebar-collapsed .main{margin-left:0}.top{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.top strong{font-size:16px}.status{font-size:12px;color:var(--muted)}.content{padding:26px;max-width:1500px;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}.pagehead h1{font-size:25px;margin:0 0 4px}.sub{color:var(--muted)}.tabs{display:flex;gap:8px;margin:0 0 18px}.tab{border:1px solid var(--line);background:#fff;padding:9px 15px;border-radius:8px;cursor:pointer;font-weight:600}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:17px;box-shadow:0 2px 8px #0f172a08}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat{padding:17px}.stat .n{font-size:27px;font-weight:800;margin-top:6px}.stat .k{color:var(--muted);font-size:12px}.btn{border:0;background:var(--blue);color:#fff;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer}.btn.secondary{background:#eaf1f8;color:#17436b}.btn.danger{background:#b91c1c}.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.field{padding:10px 11px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;min-height:38px;color:#172b43}.field:focus{outline:2px solid #bfdbfe;border-color:#60a5fa}input[type=file]{max-width:100%}label{font-size:12px;font-weight:700;color:#475569;display:block;margin-bottom:6px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;white-space:nowrap;background:#fff}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:12px}th{background:#f1f5f9;color:#334155;position:sticky;top:0;z-index:1}tbody tr:hover{background:#f8fbff}.num{text-align:right;font-variant-numeric:tabular-nums}.clicknum{color:#1769aa;text-decoration:underline;cursor:pointer;font-weight:800}.pill{display:inline-block;padding:4px 8px;border-radius:99px;font-size:11px;font-weight:700;background:#e2e8f0}.pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}.pill.bad{background:#fee2e2;color:#991b1b}.pill.info{background:#dbeafe;color:#1d4ed8}.hidden{display:none!important}.muted{color:var(--muted)}.notice{padding:12px 14px;border-radius:9px;background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;margin-bottom:14px}.warnbox{padding:12px 14px;border-radius:9px;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}.pager{display:flex;align-items:center;gap:8px;justify-content:flex-end;padding-top:13px}.small{font-size:12px}.drop{border:2px dashed #b6c7d9;border-radius:12px;padding:22px;text-align:center;background:#f8fbff}.metricline{display:flex;gap:12px;flex-wrap:wrap}.metricline div{background:#f8fafc;border:1px solid var(--line);padding:10px 13px;border-radius:8px}.metricline b{font-size:18px;display:block}.footer{font-size:11px;color:var(--muted);padding:12px 0}.modal{position:fixed;inset:0;background:#0f172a80;display:grid;place-items:center;padding:18px;z-index:10}.modalbox{background:#fff;border-radius:14px;padding:22px;max-width:560px;width:100%;max-height:90vh;overflow:auto}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.toast{position:fixed;bottom:20px;right:20px;background:#163c60;color:#fff;padding:12px 16px;border-radius:9px;box-shadow:0 6px 24px #0002;z-index:20}
+@media(max-width:850px){.main{margin-left:0!important}.sidebar{width:238px;padding:16px 14px}.app.sidebar-collapsed .sidebar{transform:translateX(-100%)}.sidebar-toggle{left:238px}.app.sidebar-collapsed .sidebar-toggle{left:0}.brand{font-size:21px;padding:4px 12px 24px}.brand small{display:block}.navbtn{font-size:14px;text-align:left;padding:12px 14px}.navbtn span{font-size:14px;width:28px}.content{padding:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{padding:0 16px}}@media(max-width:560px){.pagehead{display:block}.pagehead .row{margin-top:12px}.grid{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.content{padding:12px}.card{padding:13px}}
+
+.topright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.excel-th{display:flex;align-items:center;gap:6px}.excel-filter-btn{border:1px solid #cbd5e1;background:#fff;color:#475569;border-radius:4px;padding:1px 5px;font-size:10px;cursor:pointer;line-height:1.5}.excel-filter-btn.active{background:#dbeafe;border-color:#60a5fa;color:#1d4ed8}.excel-filter-tools{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin:0 0 10px}.excel-filter-tools .small{color:var(--muted)}.excel-filter-popup{position:fixed;z-index:1000;width:260px;max-height:360px;overflow:hidden;background:#fff;border:1px solid #cbd5e1;border-radius:9px;box-shadow:0 12px 30px #0f172a30;padding:12px}.excel-filter-popup input[type=search]{width:100%;margin:0 0 8px}.excel-filter-options{max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:5px}.excel-filter-option{display:flex;align-items:center;gap:7px;padding:5px 3px;font-size:12px;font-weight:400;color:#334155}.excel-filter-option label{margin:0;font-weight:400;font-size:12px;cursor:pointer}.excel-filter-actions{display:flex;justify-content:space-between;gap:7px;margin-top:9px}.excel-filter-actions button{font-size:12px;padding:7px 9px}.excel-filter-popup .filter-count{font-size:11px;color:var(--muted);margin:5px 0}
+/* Tabel HASIL REKAP dan PROGRES: rapat, sesuai isi, tetap bisa scroll horizontal. */
+#page-monitoring .tablewrap table.mon-table{width:max-content;min-width:0;table-layout:auto}
+#page-monitoring .mon-table th,#page-monitoring .mon-table td{padding:5px 6px;white-space:nowrap;font-size:10.5px;min-width:0}
+#page-monitoring .mon-table th{font-size:10px}
+#page-monitoring .mon-table th:nth-child(1),#page-monitoring .mon-table td:nth-child(1){width:30px;max-width:34px}
+#page-monitoring .mon-table th:nth-child(2),#page-monitoring .mon-table td:nth-child(2){width:88px;max-width:92px}
+#page-monitoring .mon-table th:nth-child(3),#page-monitoring .mon-table td:nth-child(3){width:92px;max-width:105px;overflow:hidden;text-overflow:ellipsis}
+#page-monitoring .mon-table th:nth-child(4),#page-monitoring .mon-table td:nth-child(4){width:42px;max-width:48px}
+#page-monitoring .mon-table th:nth-child(5),#page-monitoring .mon-table td:nth-child(5){width:48px;max-width:54px}
+#page-monitoring .mon-table th:nth-child(6),#page-monitoring .mon-table td:nth-child(6){width:52px;max-width:60px}
+#page-monitoring .mon-table th:nth-child(7),#page-monitoring .mon-table td:nth-child(7){max-width:92px;overflow:hidden;text-overflow:ellipsis}
+#page-monitoring .mon-table th:nth-child(8),#page-monitoring .mon-table td:nth-child(8),#page-monitoring .mon-table th:nth-child(9),#page-monitoring .mon-table td:nth-child(9){width:58px;max-width:64px}
+#page-monitoring .mon-table .excel-th{gap:3px;min-width:0}#page-monitoring .mon-table .excel-th span{display:inline-block;max-width:76px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}#page-monitoring .mon-table .excel-filter-btn{padding:0 3px;font-size:9px;flex:0 0 auto}
+
+#detailRekapTable{width:100%;table-layout:auto}#detailRekapTable th{white-space:normal;text-align:center;background:#2f879c;color:#fff}#detailRekapTable td{font-size:13px;border:1px solid #d1d5db;padding:5px 8px}#detailRekapTable th{border:1px solid #1f6477;padding:7px 8px}#detailRekapTable td.num{text-align:center}#detailRekapTable .detail-link{border:0;background:transparent;color:#1769aa;text-decoration:underline;font-weight:700;cursor:pointer;padding:0;font:inherit}#detailRekapTable tfoot td{background:#245e70;color:#fff;font-weight:800;text-align:center;border:1px solid #1f6477}
+.pantauan-table{width:max-content;min-width:100%;table-layout:auto}.pantauan-table th,.pantauan-table td{font-size:10.5px;padding:6px 8px;white-space:nowrap;border:1px solid #cbd5e1;text-align:center;vertical-align:middle}.pantauan-table th{background:#2f879c;color:#fff;text-align:center}.pantauan-table .pt-link{border:0;background:transparent;color:#1769aa;text-decoration:underline;font:inherit;font-weight:800;cursor:pointer;padding:0}.pantauan-table select{max-width:145px;font-size:11px;padding:5px}.pantauan-table td{max-width:180px;overflow:hidden;text-overflow:ellipsis}.pantauan-table .rbm-total{font-weight:800;background:#f1f5f9}
+
+.pantauan-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:7px 12px;padding:10px;background:#f8fafc;border:1px solid #dbe4ee;border-radius:8px}.pantauan-info-item{font-size:11px;min-width:0}.pantauan-info-item span{display:block;color:#64748b;font-size:10px}.pantauan-info-item b{display:block;overflow-wrap:anywhere;font-size:12px;color:#17324d}
+/* Filter DETAIL PELANGGAN: grid ringkas, ukuran kontrol dan teks diperkecil. */
+.pantauan-sort-panel{border:1px solid var(--line);background:#f8fafc;border-radius:8px;padding:8px 10px;margin:0 0 9px}
+.pantauan-sort-head{display:flex;align-items:center;gap:7px;margin-bottom:6px;font-size:10px}
+.pantauan-sort-head .btn{padding:4px 8px;font-size:10px;min-height:25px}
+.pantauan-column-panel{margin-top:8px;padding:9px;background:#fff;border:1px solid var(--line);border-radius:7px}
+.pantauan-column-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:8px;font-size:10px}
+.pantauan-column-actions .btn{padding:4px 8px;min-height:25px;font-size:10px}
+.pantauan-column-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px 10px}
+.pantauan-column-check{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:500;color:#334155}
+.pantauan-column-check input{width:13px;height:13px;margin:0}
+.pantauan-sort-row{display:flex;align-items:center;gap:6px;margin:4px 0}
+.pantauan-sort-row select{height:27px;min-height:27px;padding:3px 7px;font-size:10px;max-width:220px}
+.pantauan-sort-row button{padding:3px 7px;font-size:10px;min-height:25px}
+#pantauanDetailFilters{display:none!important}
+#pantauanDetailFilters>div{min-width:0;width:100%;}
+#pantauanDetailFilters label{font-size:9.5px;line-height:1.15;margin:0 0 3px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pantauanDetailFilters .field{display:block;width:100%;min-width:0;max-width:100%;min-height:29px;height:29px;padding:4px 6px;font-size:10px;border-radius:6px}
+.pantauan-filter-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 0 7px}
+.pantauan-filter-toolbar .btn{font-size:10px;padding:6px 9px;border-radius:6px}
+.pantauan-filter-toolbar .btn:disabled{opacity:.45;cursor:not-allowed}
+#pantauan-detail .row:has(#pantauanSearch){gap:8px;align-items:end}
+#pantauanSearch{min-height:29px;height:29px;padding:5px 8px;font-size:10px}
+#pantauanPageSize{min-height:29px;height:29px;padding:4px 6px;font-size:10px}
+@media(max-width:700px){.pantauan-sort-row{flex-wrap:wrap}.pantauan-sort-row select{max-width:48%}}
+
+</style>
+<style id="masterLbkbAcmtGalleryStyles">
+#lbkbAcmtGalleryModal{position:fixed;inset:0;z-index:10050;background:rgba(15,23,42,.72);display:flex;align-items:center;justify-content:center;padding:18px}#lbkbAcmtGalleryModal.hidden{display:none}.lbkb-acmt-box{background:#fff;border-radius:14px;width:min(1000px,96vw);max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden}.lbkb-acmt-head{padding:14px 18px;border-bottom:1px solid #e2e8f0;display:flex;gap:12px;align-items:center;justify-content:space-between}.lbkb-acmt-head b{font-size:15px}.lbkb-acmt-body{padding:16px;overflow:auto}.lbkb-acmt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}.lbkb-acmt-photo{border:1px solid #e2e8f0;border-radius:10px;padding:8px;background:#f8fafc;cursor:pointer;text-align:left}.lbkb-acmt-photo img{width:100%;height:190px;object-fit:contain;background:#e2e8f0;border-radius:7px;display:block}.lbkb-acmt-photo span{display:block;font-weight:700;font-size:12px;padding:8px 2px 2px}.lbkb-acmt-status{color:#475569;font-size:13px;padding:14px 2px}.lbkb-acmt-period{color:#c2410c;text-decoration:underline;text-decoration-style:dotted;font-weight:700;cursor:pointer;background:transparent;border:0;padding:4px 2px}.lbkb-acmt-period:hover{color:#9a3412}.lbkb-acmt-viewer{position:fixed;inset:0;z-index:10060;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:20px}.lbkb-acmt-viewer.hidden{display:none}.lbkb-acmt-viewer img{max-width:95vw;max-height:88vh;object-fit:contain}.lbkb-acmt-viewer button{position:absolute;top:18px;right:22px}
+</style>
+</head>
+<body>
+<div class="app sidebar-collapsed" id="appShell"><aside class="sidebar" id="appSidebar"><div class="brand">MASTER LBKB<small>REKAP HASIL BACA</small></div><button class="navbtn active" data-page="data"><span>▦</span> DATA</button><button class="navbtn" data-page="rekap"><span>▥</span> REKAP</button><button class="navbtn" data-page="monitoring"><span>◷</span> MONITORING</button><div class="pantauan-nav-wrap"><div class="pantauan-nav-row"><button class="navbtn" data-page="pantauan"><span>◉</span> PANTAUAN</button><button class="pantauan-chevron" id="pantauanNavToggle" aria-label="Tampilkan submenu Pantauan" title="Tampilkan/sembunyikan submenu">▾</button></div><div class="pantauan-subnav" id="pantauanSubnav"><button data-ptnav="rekap" class="active">Rekap Pantauan</button><button data-ptnav="petugas">Rekap Per Petugas</button><button data-ptnav="detail">Detail Pelanggan</button><button data-ptnav="setting">Pengaturan Pantauan</button><button data-ptnav="info">Info Pelanggan</button></div></div><div style="margin-top:30px;padding:0 12px;font-size:11px;color:#bfdbfe;line-height:1.6">Penyimpanan lokal<br>Tidak tersinkron antar-PC<br><span id="dbcount">0 baris tersimpan</span></div></aside><button class="sidebar-toggle" id="sidebarToggle" aria-label="Sembunyikan/tampilkan sidebar" title="Sembunyikan/tampilkan sidebar">‹</button><div class="sidebar-edge" id="sidebarEdge"></div><main class="main"><header class="top"><strong id="topTitle">DATA</strong><div class="topright"><span class="status" id="dbStatus">Penyimpanan lokal aktif</span><button class="btn secondary" id="backupData">Backup Data</button><button class="btn secondary" id="restoreDataBtn">Pulihkan Data</button><input id="restoreFile" type="file" accept=".json,application/json" class="hidden"><button class="btn secondary" id="refreshLocal">Muat ulang</button></div></header><div class="content">
+<section id="page-data"><div class="pagehead"><div><h1>DATA</h1><div class="sub">Impor dan kelola hasil baca berdasarkan periode.</div></div><div class="row"><button class="btn secondary" id="downloadData">⇩ Download Data XLSX</button><button class="btn" id="openImport">＋ INPUT DATA</button></div></div><div class="tabs"><button class="tab active" data-tab="hasil">HASIL INPUT</button><button class="tab" data-tab="input">PETUNJUK INPUT</button></div>
+<div id="tab-hasil"><div class="card"><div class="row"><div><label>PERIODE</label><select id="periodData" class="field"></select></div><div style="flex:1;min-width:180px"><label>CARI DATA (IDPEL / NAMA / RBM)</label><input id="searchData" class="field" placeholder="Ketik kata pencarian..." style="width:100%"></div><div><label>JUMLAH TAMPIL</label><select id="pageSize" class="field"><option selected>10</option><option>50</option><option>100</option><option>200</option></select></div><button class="btn secondary" id="deletePeriod">Hapus Total Periode</button></div></div><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px"><b id="dataSummary">Belum ada data</b><span class="muted small">Klik hapus untuk menghapus satu baris</span></div><div class="tablewrap"><table><thead><tr><th>NO</th><th>IDPEL</th><th>BLTH</th><th>NAMA</th><th>KDBACA</th><th>KETERANGAN</th><th>KODE_RBM</th><th>PETUGAS</th><th>NAMA PETUGAS</th><th>AKSI</th></tr></thead><tbody id="dataRows"></tbody></table></div><div class="pager"><span id="pageInfo" class="muted small"></span><button class="btn secondary" id="prevPage">‹</button><button class="btn secondary" id="nextPage">›</button></div></div></div>
+<div id="tab-input" class="hidden"><div class="card"><h3>Format impor Excel</h3><p>Gunakan file Excel asli dengan kolom NOMOR, IDPEL, BLTH, NAMA, ALAMAT, TARIF, DAYA, KDBACA, KODE_RBM, TGLBACA, STAN_METER, STAN_BACA, PEMKWH, dan JAMNYALA.</p><p>Periode diambil dari kolom BLTH (contoh 202610 = Oktober 2026). KODE_RBM menentukan petugas secara otomatis. KDBACA menentukan keterangan hasil baca.</p><div class="notice">Sistem memeriksa kolom wajib dan mencegah IDPEL ganda dalam periode yang sama saat proses impor.</div></div></div></section>
+<section id="page-rekap" class="hidden"><div class="pagehead"><div><h1>REKAP HASIL BACA</h1><div class="sub">Jumlah setiap kode baca pada periode terpilih.</div></div><button class="btn" id="downloadRekap">⇩ Download Rekap XLSX</button></div><div class="card"><div class="row"><div><label>PERIODE</label><select id="periodRekap" class="field"></select></div><div class="metricline" id="rekapMetrics"></div></div></div><div class="card"><div class="tablewrap"><table><thead><tr><th>KODE</th><th>KETERANGAN</th><th class="num">JUMLAH</th></tr></thead><tbody id="rekapRows"></tbody></table></div><div class="footer">Klik angka untuk melihat daftar IDPEL pada menu Monitoring.</div></div>
+<div class="card"><div class="pagehead" style="margin-bottom:12px"><div><h2 style="margin:0 0 4px;font-size:19px">REKAP DETAIL LBKB</h2><div class="sub small">Perbandingan jumlah kode baca antara periode sebelumnya dan periode sekarang.</div></div><button class="btn" id="downloadDetailRekap" type="button">⇩ Download Detail LBKB XLSX</button></div><div class="row" style="margin-bottom:12px"><div><label>PERIODE SEBELUMNYA</label><select id="detailPrevPeriod" class="field"></select></div><div><label>PERIODE BULAN INI</label><select id="detailCurrentPeriod" class="field"></select></div></div><div class="tablewrap"><table id="detailRekapTable"><thead><tr><th>KDBACA</th><th>KETERANGAN</th><th class="num">JUMLAH PERIODE SEBELUMNYA</th><th class="num">BARU</th><th class="num">TINDAK LANJUT</th><th class="num">JUMLAH DI PERIODE BULAN INI</th></tr></thead><tbody id="detailRekapRows"></tbody></table></div><div class="footer">Klik angka pada tabel untuk membuka daftar data yang membentuk jumlah tersebut.</div></div></section>
+<section id="page-monitoring" class="hidden"><div class="pagehead"><div><h1>MONITORING</h1><div class="sub">Rincian hasil baca dan perbandingan antarperiode.</div></div><button class="btn" id="downloadMonitoring">⇩ Download Monitoring XLSX</button></div><div class="tabs"><button class="tab active" data-mtab="hasil">HASIL REKAP</button><button class="tab" data-mtab="progres">PROGRES</button></div><div class="card"><div class="row"><div id="periodMonWrap"><label>PERIODE</label><select id="periodMon" class="field"></select></div><div id="codeFilterWrap"><label>KODE BACA</label><select id="codeFilter" class="field"><option value="">Semua Kode</option></select></div><div id="progressPeriodWrap" class="hidden"><label>PERIODE SEBELUMNYA</label><select id="periodMonPrev" class="field"></select></div><div id="progressCurrentWrap" class="hidden"><label>PERIODE SEKARANG</label><select id="periodMonCurrent" class="field"></select></div><div id="progressCodeWrap" class="hidden"><label>PILIH KODE BACA</label><select id="progressCodeFilter" class="field"><option value="">Semua Kode</option></select></div><div id="statusFilterWrap" class="hidden"><label>STATUS PROGRES</label><select id="statusFilter" class="field"><option value="">Semua Status</option><option>Tindak Lanjut</option><option>Progres</option><option>Baru</option></select></div><div><label>JAM NYALA DI ATAS</label><input id="jamNyalaMin" class="field" type="number" min="0" step="1" placeholder="Contoh 100" style="width:125px"></div><div style="flex:1;min-width:180px"><label>PENCARIAN</label><input id="searchMon" class="field" placeholder="Cari IDPEL / nama / petugas" style="width:100%"></div></div><div id="progressHint" class="notice hidden" style="margin-top:12px;margin-bottom:0">Perbandingan berdasarkan pasangan IDPEL + KODE LBKB. Kode lama yang tidak muncul lagi menjadi Tindak Lanjut; kode yang tetap muncul menjadi Progres; kode baru menjadi Baru dengan hitungan Progres 1.</div></div><div class="grid" id="progressStats" style="margin-bottom:16px"></div><div class="card"><div id="progressExcelFilterTools" class="excel-filter-tools"><span id="progressFilterCount" class="small">Tidak ada filter kolom aktif</span><button class="btn secondary" id="clearProgressFilters" type="button">Hapus Semua Filter</button></div><div class="tablewrap"><table class="mon-table"><thead id="monHead"></thead><tbody id="monRows"></tbody></table></div><div class="pager"><span id="monPageInfo" class="muted small"></span><button class="btn secondary" id="monPrev">‹</button><button class="btn secondary" id="monNext">›</button></div></div></section>
+<section id="page-pantauan" class="hidden">
+<div class="pagehead"><div><h1>PANTAUAN</h1><div class="sub">Pemantauan anomali nilai stand, perubahan LBKB, dan perbedaan stand.</div></div><button class="btn" id="downloadPantauan">⇩ Download Pantauan XLSX</button></div>
+
+<div class="card"><div class="row"><div><label>PERIODE AKTIF</label><select id="pantauanPeriod" class="field"></select></div><span class="muted small">Analisis menggunakan data lokal pada perangkat ini.</span></div></div>
+<div id="pantauan-rekap" class="card"><div class="tablewrap"><table class="pantauan-table"><thead><tr><th>JENIS PANTAUAN</th><th>JUMLAH TEMUAN</th><th>REKAP PER PETUGAS</th><th>DETAIL PELANGGAN</th></tr></thead><tbody id="pantauanRekapRows"></tbody></table></div></div>
+<div id="pantauan-petugas" class="card hidden"><div class="row" style="justify-content:space-between;margin-bottom:10px"><b id="pantauanPetugasTitle">REKAP PER PETUGAS</b><button class="btn secondary" id="backPantauanRekap">Kembali ke Rekap Pantauan</button></div><div class="tablewrap"><table class="pantauan-table"><thead id="pantauanPetugasHead"></thead><tbody id="pantauanPetugasRows"></tbody></table></div></div>
+<div id="pantauan-detail" class="card hidden"><div class="row" style="justify-content:space-between;margin-bottom:10px"><b id="pantauanDetailTitle">DETAIL PELANGGAN</b><button class="btn secondary" id="backPantauanFromDetail">Kembali</button></div><div class="row" style="margin-bottom:10px"><div style="flex:1;min-width:180px"><label>PENCARIAN</label><input id="pantauanSearch" class="field" placeholder="Cari IDPEL / nama / petugas / RBM"></div><div><label>JUMLAH TAMPIL</label><select id="pantauanPageSize" class="field"><option>10</option><option>50</option><option>100</option></select></div></div><div class="pantauan-sort-panel" id="pantauanSortPanel"><div class="pantauan-sort-head"><b>URUTKAN DATA</b><button type="button" class="btn secondary" id="addPantauanSort">+ Kriteria</button><button type="button" class="btn secondary" id="clearPantauanSort">Hapus Urutan</button><button type="button" class="btn secondary" id="togglePantauanColumns">Atur Kolom</button></div><div id="pantauanSortCriteria"></div><div id="pantauanColumnPanel" class="pantauan-column-panel hidden"><div class="pantauan-column-actions"><b>TAMPILKAN KOLOM</b><button type="button" class="btn secondary" id="pantauanColumnsAll">Centang Semua</button><button type="button" class="btn secondary" id="pantauanColumnsNone">Kosongkan Semua</button></div><div id="pantauanColumnChecks" class="pantauan-column-checks"></div></div></div><div class="pantauan-filter-toolbar"><span id="pantauanFilterStatus" class="muted small">Tidak ada filter kolom aktif</span><button type="button" class="btn secondary" id="clearPantauanFilters" disabled>Hapus Semua Filter</button></div><div class="tablewrap"><table class="pantauan-table"><thead id="pantauanDetailHead"></thead><tbody id="pantauanDetailRows"></tbody></table></div><div class="pager"><span id="pantauanDetailInfo" class="muted small"></span><button class="btn secondary" id="pantauanDetailPrev">‹</button><button class="btn secondary" id="pantauanDetailNext">›</button></div></div>
+<div id="pantauan-info" class="card hidden"><div class="row" style="justify-content:space-between;margin-bottom:12px"><b>INFO PELANGGAN</b><button class="btn secondary" id="backPantauanFromInfo">Kembali ke Detail Pelanggan</button></div><div id="pantauanInfoHeader" class="pantauan-info-grid"></div><div style="margin:12px 0 7px;font-weight:700;font-size:12px">RIWAYAT HASIL BACA</div><div class="tablewrap"><table class="pantauan-table"><thead><tr><th>BLTH (PERIODE)</th><th>KODE BACA</th><th>KETERANGAN KODE BACA</th><th>STAND METER</th><th>STAND BACA</th><th>PEMKWH</th><th>JAM NYALA</th></tr></thead><tbody id="pantauanInfoRows"></tbody></table></div><div class="muted small" id="pantauanInfoCount" style="margin-top:8px"></div></div>
+<div id="pantauan-setting" class="card hidden"><h3 style="margin-top:0">PENGATURAN PARAMETER NILAI STAND</h3><p class="muted small">Persentase kenaikan dan penurunan dibandingkan dengan rata-rata PEMKWH dari jumlah periode sebelumnya yang Anda tentukan. Periode aktif tidak ikut dihitung. Nilai persentase tidak dibatasi maksimum.</p><div class="row"><div><label>JUMLAH PERIODE RATA-RATA PERSENTASE</label><input id="pantauanNilaiStandPeriods" class="field" type="number" min="1" step="1" style="width:190px"></div><div><label>NAIK DI ATAS (%)</label><input id="pantauanNaik" class="field" type="number" min="0" step="any" style="width:150px"></div><div><label>TURUN DI BAWAH (%)</label><input id="pantauanTurun" class="field" type="number" min="0" step="any" style="width:150px"></div><div><label>MINIMAL PERIODE POLA BOLAK-BALIK LBKB</label><input id="pantauanMinLbkbPeriods" class="field" type="number" min="3" max="36" step="1" style="width:170px"></div><button class="btn" id="savePantauanSettings">Simpan Parameter</button></div><div class="notice" style="margin-top:12px;margin-bottom:0">Contoh: kenaikan 100% berarti PEMKWH lebih dari dua kali rata-rata sebelumnya. Penurunan 50% berarti PEMKWH kurang dari setengah rata-rata sebelumnya. RUBAH LBKB hanya dihitung jika sejumlah periode terakhir membentuk pola bolak-balik yang konsisten, misalnya A → F → A → F. Pola seperti Z → Z → Z → A tidak dihitung. Minimal 3 periode.</div></div>
+</section>
+<div class="footer">MASTER LBKB • Data disimpan lokal pada browser/perangkat ini. Lakukan Backup Data secara berkala agar data aman.</div></div></main></div>
+<div id="importModal" class="modal hidden"><div class="modalbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">INPUT DATA</h2><button class="btn secondary" id="closeImport">✕</button></div><p class="muted">Pilih satu atau beberapa file Excel (.xlsx) sumber hasil baca. Mendukung format REKAP KODE BACA dan MATRIX RBM.</p><div class="formgrid"><div><label>PERIODE IMPOR</label><select id="importPeriod" class="field" style="width:100%"><option value="auto">Otomatis dari BLTH</option></select></div><div><label>FILE EXCEL</label><input id="excelFile" type="file" accept=".xlsx,.xls" multiple class="field" style="width:100%"></div></div><div class="notice" style="margin-top:14px">Impor hanya menambahkan data yang belum tersimpan. Jika pasangan PERIODE + IDPEL + KDBACA sudah ada, data tersebut tidak ditambahkan ulang dan data lama tetap dipertahankan. Data baru pada periode yang sama tetap akan ditambahkan.</div><div id="importPreview" class="small muted" style="margin:12px 0"></div><div class="row" style="justify-content:flex-end"><button class="btn secondary" id="cancelImport">Batal</button><button class="btn" id="processImport" disabled>Proses Impor</button></div></div></div><div id="toast" class="toast hidden"></div>
+<script>
+(function () {
+
+// MASTER LBKB - Penyimpanan lokal IndexedDB.
+const CODE_DESC={'1':'KWH METER TINGGI','2':'GANTI KWH METER','3':'ANJING GALAK','7':'STAN DARI PELANGGAN','D':'PELANGGAN TIDAK SESUAI RBM','E':'RUMAH TUTUP','F':'RUMAH KOSONG','I':'KWH METER DIDALAM BANGUNAN','L':'TARIF TIDAK SESUAI','M':'KWH KURANG TAGIH','N':'KWH LEBIH TAGIH','U':'PEMADAMAN','W':'BENCANA','A':'KWH METER MACET','B':'KWH METER MUNDUR','C':'KWH METER TIDAK ADA','H':'KWH METER BURAM/PECAH','J':'SEGEL TIDAK ADA','K':'MCB PERLU DIPERIKSA','Z':'NORMAL'};
+const STAFF=[['MFAGAD','51806.01','NASRUDDIN ALBANA'],['MFAGAM','51806.02','WAHYU ADI P'],['MFAGAY','51806.03','AHMAD THORIQ'],['MFAGAK','51806.04','SUPRIAWAN'],['MFAGAS','51806.05','IRSYADUS SHOLIHIN'],['MFAGBD','51806.06','MOH. SHOBIRUL FIKRI'],['MFAGBF','51806.07','FAHRUR R'],['MFAGBE','51806.08','AHMAD VICKY NUR'],['MFAGBM','51806.09','AL KAF AZIZI'],['MFAGBR','51806.10','AH. YUSUF'],['MFAGCH','51806.11','AHMAD JUNAIDI RUDIYANTO'],['MFAGCG','51806.12','BAGUS BUDIATMA'],['MFAGCR','51806.13','ROFI THOHA'],['MFAGCS','51806.14','AFLAH ZAMRONI'],['MFAGCW','51806.15','WAHYU ALAN DWI PRAYOGA'],['MFAGAR','51806.16','MUHAMMAD AMRI SALAM']];
+let allRows=[],currentPage=1,monPage=1,monMode='hasil',monCode='',activePage='data',pendingRows=[],localDB=null;
+const progressColumnFilters={};
+let pantauanSettings={naik:100,turun:50,nilaiStandPeriods:3,minLbkbPeriods:3},pantauanMode='rekap',pantauanKind='NILAI STAND',pantauanRows=[],pantauanDetailPage=1,pantauanDetailFilters={},pantauanColumnFilters={},pantauanSortCriteria=[{field:'idpel',direction:'asc'}],pantauanVisibleColumns=null,pantauanReturn='rekap',pantauanStaffFilter='',pantauanRbmFilter='',pantauanInfoId='',pantauanInfoBackReturn='rekap';
+const PROGRESS_FILTER_FIELDS={idpel:'IDPEL',nama:'NAMA',tarif:'TARIF',daya:'DAYA',kdbaca:'KODE BACA',keterangan:'KETERANGAN',kodeLalu:'KODE PERIODE LALU',kodeSekarang:'KODE PERIODE SEKARANG',stanMeter:'STAN METER',stanBaca:'STAN BACA',pemkwh:'PEMKWH',jamnyala:'JAM NYALA',pantauan:'PANTAUAN',staff:'PETUGAS',staffName:'NAMA PETUGAS',status:'STATUS',progress:'HITUNGAN PROGRES'};
+const LOCAL_DB_NAME='MASTER_LBKB_LOCAL_DB',LOCAL_DB_VERSION=1,LOCAL_STORE='rows';
+const $=id=>document.getElementById(id); const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3200)}
+function requestResult(req){return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('Operasi database lokal gagal.'));});}
+function transactionDone(tx){return new Promise((resolve,reject)=>{tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error||new Error('Transaksi database lokal gagal.'));tx.onabort=()=>reject(tx.error||new Error('Transaksi database lokal dibatalkan.'));});}
+async function openDB(){
+  if(!('indexedDB' in window)) throw new Error('Browser ini tidak mendukung penyimpanan lokal IndexedDB. Gunakan Chrome atau Edge terbaru.');
+  localDB=await new Promise((resolve,reject)=>{const req=indexedDB.open(LOCAL_DB_NAME,LOCAL_DB_VERSION);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(LOCAL_STORE)){const store=db.createObjectStore(LOCAL_STORE,{keyPath:'key'});store.createIndex('period','period',{unique:false});}};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('Database lokal tidak dapat dibuka.'));req.onblocked=()=>reject(new Error('Database sedang dipakai tab lain. Tutup tab MASTER LBKB lain lalu muat ulang.'));});
+  localDB.onversionchange=()=>{localDB.close();toast('Database diperbarui. Silakan muat ulang aplikasi.');};
+}
+function makeKey(r){return `${String(r.period||r.blth||'').trim()}_${String(r.idpel||'').trim()}_${String(r.kdbaca||'').trim().toUpperCase()}`;}
+async function getAll(){
+  const tx=localDB.transaction(LOCAL_STORE,'readonly');const done=transactionDone(tx);const rows=await requestResult(tx.objectStore(LOCAL_STORE).getAll());await done;
+  return rows.sort((a,b)=>String(a.period).localeCompare(String(b.period))||String(a.idpel).localeCompare(String(b.idpel))||String(a.kdbaca).localeCompare(String(b.kdbaca)));
+}
+async function putMany(rows){
+  if(!Array.isArray(rows)||!rows.length)return {added:0,skipped:0};
+  // Gabungkan berdasarkan kunci unik PERIODE + IDPEL + KDBACA.
+  // Data yang sudah tersimpan tidak ditimpa; hanya data yang belum ada yang ditambahkan.
+  const existing=await getAll();
+  const known=new Set(existing.map(r=>makeKey(r)));
+  const batchKeys=new Set();
+  const toAdd=[];let skipped=0;
+  for(const source of rows){
+    const r={...source};
+    r.period=String(r.period||r.blth||'').trim();
+    r.blth=String(r.blth||r.period||'').trim();
+    r.idpel=String(r.idpel||'').trim();
+    r.kdbaca=String(r.kdbaca||'').trim().toUpperCase();
+    if(!r.period||!r.idpel||!r.kdbaca)continue;
+    r.key=makeKey(r);delete r.dbid;delete r.room_id;
+    if(known.has(r.key)||batchKeys.has(r.key)){skipped++;continue;}
+    batchKeys.add(r.key);toAdd.push(r);
+  }
+  if(toAdd.length){
+    const tx=localDB.transaction(LOCAL_STORE,'readwrite');
+    const done=transactionDone(tx);const store=tx.objectStore(LOCAL_STORE);
+    for(const r of toAdd)store.add(r);
+    await done;
+  }
+  return {added:toAdd.length,skipped};
+}
+async function deleteKey(k){const tx=localDB.transaction(LOCAL_STORE,'readwrite');const done=transactionDone(tx);tx.objectStore(LOCAL_STORE).delete(k);await done;}
+async function deletePeriod(p){const tx=localDB.transaction(LOCAL_STORE,'readwrite');const done=transactionDone(tx);const store=tx.objectStore(LOCAL_STORE);const rows=await requestResult(store.getAll());for(const r of rows){if(String(r.period)===String(p))store.delete(r.key);}await done;}
+async function backupData(){
+  const rows=await getAll();const payload={format:'MASTER-LBKB-LOCAL-BACKUP',version:2,createdAt:new Date().toISOString(),rowCount:rows.length,settings:pantauanSettings,data:rows};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`Backup_MASTER_LBKB_${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast(`Backup berhasil dibuat: ${rows.length.toLocaleString('id-ID')} baris.`);
+}
+async function restoreData(file){
+  if(!file)return;const text=await file.text();let payload;try{payload=JSON.parse(text)}catch{throw new Error('File backup tidak valid atau rusak.');}
+  const rows=Array.isArray(payload)?payload:payload?.data;
+  if(!Array.isArray(rows)||(!Array.isArray(payload)&&payload.format!=='MASTER-LBKB-LOCAL-BACKUP'))throw new Error('Format file bukan Backup MASTER LBKB.');
+  const clean=rows.filter(r=>r&&String(r.period||r.blth||'').trim()&&String(r.idpel||'').trim()).map(r=>({...r,period:String(r.period||r.blth),blth:String(r.blth||r.period),idpel:String(r.idpel),kdbaca:String(r.kdbaca||'').toUpperCase()}));
+  if(!confirm(`File berisi ${clean.length.toLocaleString('id-ID')} baris. Pulihkan data dengan mengganti SELURUH data yang saat ini tersimpan di PC ini? Tindakan ini tidak dapat dibatalkan.`))return;
+  const tx=localDB.transaction(LOCAL_STORE,'readwrite');const done=transactionDone(tx);const store=tx.objectStore(LOCAL_STORE);store.clear();for(const r of clean){r.key=makeKey(r);delete r.dbid;delete r.room_id;store.put(r);}await done;if(payload&&payload.settings){pantauanSettings={...pantauanSettings,...payload.settings};savePantauanSettings(false);}$('pantauanNaik').value=pantauanSettings.naik;$('pantauanTurun').value=pantauanSettings.turun;$('pantauanNilaiStandPeriods').value=pantauanSettings.nilaiStandPeriods;$('pantauanMinLbkbPeriods').value=pantauanSettings.minLbkbPeriods;await reload();toast(`Pemulihan selesai. ${clean.length.toLocaleString('id-ID')} baris berhasil dimuat.`);
+}
+function fmtPeriod(p){if(!p||p.length!==6)return p;let m=+p.slice(4),y=p.slice(0,4);return (['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][m]||p)+' '+y}
+function periodOf(v){let s=String(v??'').replace(/\D/g,'');return s.length>=6?s.slice(0,6):''}
+function staffOf(rbm){let s=String(rbm??'').trim().toUpperCase().slice(0,6);let matches=STAFF.filter(x=>x[0]===s);return matches.length===1?{staff:matches[0][1],staffName:matches[0][2],staffStatus:'Cocok'}:{staff:'',staffName:'',staffStatus:matches.length?'Konflik':'Tidak dikenali'}}
+function norm(v){return String(v??'').trim()}
+function fillPeriodSelect(id,ps,preferred){let el=$(id),old=el.value;el.innerHTML=ps.map(p=>`<option value="${p}">${fmtPeriod(p)}</option>`).join('')||'<option value="">Belum ada periode</option>';if(ps.includes(old))el.value=old;else if(preferred&&ps.includes(preferred))el.value=preferred;else if(ps.length)el.value=ps[ps.length-1]}
+function refreshPeriods(){let ps=[...new Set(allRows.map(r=>r.period))].filter(Boolean).sort();['periodData','periodRekap','periodMon','detailCurrentPeriod'].forEach(id=>fillPeriodSelect(id,ps));let current=$('periodRekap').value||ps[ps.length-1]||'',earlier=ps.filter(x=>x<current);fillPeriodSelect('detailPrevPeriod',earlier,earlier[earlier.length-1]||'');$('detailCurrentPeriod').value=current;let cur=$('periodMon').value||ps[ps.length-1]||'',prevs=ps.filter(x=>x<cur),prev=prevs[prevs.length-1]||'';fillPeriodSelect('periodMonCurrent',ps,cur);fillPeriodSelect('periodMonPrev',ps,prev);$('importPeriod').innerHTML='<option value="auto">Otomatis dari BLTH</option>'+ps.map(p=>`<option value="${p}">${fmtPeriod(p)}</option>`).join('');fillPeriodSelect('pantauanPeriod',ps,ps[ps.length-1]||'');$('dbcount').textContent=allRows.length.toLocaleString('id-ID')+' baris tersimpan'}
+let pageBackStack=[],pageForwardStack=[];
+function navSnapshot(){return {page:activePage,pantauanMode,pantauanKind,pantauanReturn,pantauanStaffFilter,pantauanRbmFilter,pantauanInfoId,pantauanInfoBackReturn,pantauanPeriod:$('pantauanPeriod')?.value||'',pantauanSearch:$('pantauanSearch')?.value||'',pantauanPageSize:$('pantauanPageSize')?.value||'10',monMode,periodMon:$('periodMon')?.value||'',periodMonPrev:$('periodMonPrev')?.value||'',periodMonCurrent:$('periodMonCurrent')?.value||'',codeFilter:$('codeFilter')?.value||'',progressCodeFilter:$('progressCodeFilter')?.value||'',statusFilter:$('statusFilter')?.value||'',dataTab:document.querySelector('[data-tab].active')?.dataset.tab||'hasil',periodData:$('periodData')?.value||'',periodRekap:$('periodRekap')?.value||''};}
+function sameNav(a,b){return !!a&&!!b&&JSON.stringify(a)===JSON.stringify(b)}
+function pushNavHistory(){const now=navSnapshot(),last=pageBackStack[pageBackStack.length-1];if(!sameNav(now,last)){pageBackStack.push(now);if(pageBackStack.length>100)pageBackStack.shift();}pageForwardStack=[];}
+function showPage(p,track=true){if(track&&activePage!==p)pushNavHistory();activePage=p;document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));['data','rekap','monitoring','pantauan'].forEach(x=>$('page-'+x).classList.toggle('hidden',x!==p));$('topTitle').textContent=p.toUpperCase();if(p==='data')renderData();if(p==='rekap')renderRekap();if(p==='monitoring')renderMonitoring();if(p==='pantauan')renderPantauan()}
+function restoreNavSnapshot(s){if(!s)return;activePage=s.page;if(s.periodData&&$('periodData'))$('periodData').value=s.periodData;if(s.periodRekap&&$('periodRekap'))$('periodRekap').value=s.periodRekap;if(s.pantauanPeriod&&$('pantauanPeriod'))$('pantauanPeriod').value=s.pantauanPeriod;if(s.pantauanPageSize&&$('pantauanPageSize'))$('pantauanPageSize').value=s.pantauanPageSize;if(s.pantauanSearch&&$('pantauanSearch'))$('pantauanSearch').value=s.pantauanSearch;if(s.periodMon&&$('periodMon'))$('periodMon').value=s.periodMon;if(s.periodMonPrev&&$('periodMonPrev'))$('periodMonPrev').value=s.periodMonPrev;if(s.periodMonCurrent&&$('periodMonCurrent'))$('periodMonCurrent').value=s.periodMonCurrent;if(s.codeFilter&&$('codeFilter'))$('codeFilter').value=s.codeFilter;if(s.progressCodeFilter&&$('progressCodeFilter'))$('progressCodeFilter').value=s.progressCodeFilter;if(s.statusFilter&&$('statusFilter'))$('statusFilter').value=s.statusFilter;showPage(s.page,false);monMode=s.monMode||'hasil';document.querySelectorAll('[data-mtab]').forEach(b=>b.classList.toggle('active',b.dataset.mtab===monMode));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===(s.dataTab||'hasil')));$('tab-hasil').classList.toggle('hidden',(s.dataTab||'hasil')!=='hasil');$('tab-input').classList.toggle('hidden',(s.dataTab||'hasil')!=='input');if(s.page==='pantauan'){pantauanInfoId=s.pantauanInfoId||'';pantauanInfoBackReturn=s.pantauanInfoBackReturn||'rekap';openPantauanSub(s.pantauanMode||'rekap',s.pantauanKind||'NILAI STAND',s.pantauanReturn||'rekap',s.pantauanStaffFilter||'',s.pantauanRbmFilter||'',false);}if(s.page==='monitoring')renderMonitoring();if(s.page==='data')renderData();if(s.page==='rekap')renderRekap();}
+function savePantauanSettings(showToast=true){
+ const naik=Number($('pantauanNaik').value),turun=Number($('pantauanTurun').value),nilaiStandPeriods=Math.floor(Number($('pantauanNilaiStandPeriods').value)),minLbkbPeriods=Math.floor(Number($('pantauanMinLbkbPeriods').value));
+ if(!Number.isFinite(naik)||naik<0||!Number.isFinite(turun)||turun<0||!Number.isFinite(nilaiStandPeriods)||nilaiStandPeriods<1||!Number.isFinite(minLbkbPeriods)||minLbkbPeriods<3){toast('Parameter tidak valid. Persentase kenaikan/penurunan harus 0 atau lebih. Jumlah periode rata-rata minimal 1 dan pola bolak-balik LBKB minimal 3 periode.');return false;}
+ pantauanSettings={naik,turun,nilaiStandPeriods,minLbkbPeriods};try{localStorage.setItem('MASTER_LBKB_PANTAUAN_SETTINGS',JSON.stringify(pantauanSettings));}catch(e){}
+ if(showToast)toast('Parameter Pantauan berhasil disimpan di perangkat ini.');return true;
+}
+function loadPantauanSettings(){try{const v=JSON.parse(localStorage.getItem('MASTER_LBKB_PANTAUAN_SETTINGS')||'{}');pantauanSettings={naik:Number.isFinite(+v.naik)?+v.naik:100,turun:Number.isFinite(+v.turun)?+v.turun:50,nilaiStandPeriods:Number.isFinite(+v.nilaiStandPeriods)?Math.max(1,Math.floor(+v.nilaiStandPeriods)):3,minLbkbPeriods:Number.isFinite(+v.minLbkbPeriods)?Math.max(3,Math.floor(+v.minLbkbPeriods)):3};}catch(e){}$('pantauanNaik').value=pantauanSettings.naik;$('pantauanTurun').value=pantauanSettings.turun;$('pantauanNilaiStandPeriods').value=pantauanSettings.nilaiStandPeriods;$('pantauanMinLbkbPeriods').value=pantauanSettings.minLbkbPeriods;}
+function numVal(v){if(v===null||v===undefined||String(v).trim()==='')return NaN;const n=Number(String(v).replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?n:NaN;}
+function periodsBefore(p,count=pantauanSettings.nilaiStandPeriods){return [...new Set(allRows.map(r=>r.period).filter(x=>x&&x<p))].sort().slice(-Math.max(1,count));}
+function getPantauanData(kind,period){
+ const cur=allRows.filter(r=>r.period===period),byId=new Map();
+ if(kind==='NILAI STAND'){
+  const averagePeriodCount=Math.max(1,Math.floor(Number(pantauanSettings.nilaiStandPeriods)||1));const prevPeriods=periodsBefore(period,averagePeriodCount);if(prevPeriods.length<averagePeriodCount)return [];
+  const hist=new Map();for(const r of allRows){if(!prevPeriods.includes(r.period))continue;let a=hist.get(String(r.idpel).trim());if(!a)hist.set(String(r.idpel).trim(),a=[]);const v=numVal(r.pemkwh);if(Number.isFinite(v))a.push(v);}
+  const out=[];for(const r of cur){const id=String(r.idpel).trim(),v=numVal(r.pemkwh),a=hist.get(id)||[];if(!Number.isFinite(v)||!a.length)continue;const avg=a.reduce((x,y)=>x+y,0)/a.length;if(avg<=0)continue;const pct=((v-avg)/avg)*100;let status='';if(pct>pantauanSettings.naik)status=`NAIK ${pct.toFixed(1)}%`;else if(pct< -pantauanSettings.turun)status=`TURUN ${Math.abs(pct).toFixed(1)}%`;if(status)out.push({...r,pantauanKind:kind,pantauanNote:`${status} • Rata-rata ${avg.toFixed(2)} kWh dari ${prevPeriods.length} periode`,averagePemkwh:avg,changePercent:pct});}return out;
+ }
+ if(kind==='RUBAH LBKB'){
+  // Ambil satu catatan terakhir per IDPEL untuk setiap periode agar duplikasi baris
+  // dalam periode yang sama tidak dihitung sebagai pergantian kode.
+  const hist=new Map();
+  for(const r of allRows){
+   if(!r.period||r.period>period)continue;
+   const id=String(r.idpel||'').trim();if(!id)continue;
+   let periods=hist.get(id);if(!periods)hist.set(id,periods=new Map());
+   periods.set(r.period,r);
+  }
+  const minimum=Math.max(3,Math.floor(Number(pantauanSettings.minLbkbPeriods)||3));
+  for(const [id,periodMap] of hist){
+   const history=[...periodMap.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([,row])=>row);
+   const currentRow=periodMap.get(period);
+   if(!currentRow||history.length<minimum)continue;
+   // "Bergantian secara konsisten" berarti setiap periode berturut-turut
+   // memiliki kode yang berbeda dari periode tepat sebelumnya. Tidak wajib
+   // mengulang pola dua kode yang sama: A → F → Z → A tetap memenuhi.
+   // Sebaliknya Z → Z → Z → A atau A → Z → Z → Z tidak memenuhi.
+   const recent=history.slice(-minimum);
+   const codes=recent.map(x=>String(x.kdbaca||'').trim().toUpperCase());
+   if(codes.length<minimum||codes.some(code=>!code))continue;
+   const alternating=codes.every((code,i)=>i===0||code!==codes[i-1]);
+   if(!alternating)continue;
+   byId.set(id,{...currentRow,pantauanKind:kind,pantauanNote:`Pola bolak-balik ${recent.length} periode: ${codes.join(' → ')}`});
+  }
+  return [...byId.values()];
+ }
+ if(kind==='BEDA STAND')return cur.filter(r=>{const m=numVal(r.stanMeter),b=numVal(r.stanBaca);return Number.isFinite(m)&&Number.isFinite(b)&&m!==b;}).map(r=>({...r,pantauanKind:kind,pantauanNote:`STAN METER ${r.stanMeter} ≠ STAN BACA ${r.stanBaca}`}));
+ return [];
+}
+function pantauanSummary(){const p=$('pantauanPeriod').value;return ['NILAI STAND','RUBAH LBKB','BEDA STAND'].map(kind=>({kind,rows:getPantauanData(kind,p)}));}
+function renderPantauan(){
+ const p=$('pantauanPeriod').value;if(!$('pantauanPeriod').options.length)return;
+ const summaries=pantauanSummary();$('pantauanRekapRows').innerHTML=summaries.map(x=>`<tr><td><b>${x.kind}</b></td><td class="num">${x.rows.length.toLocaleString('id-ID')}</td><td><button class="pt-link" data-open-staff="${x.kind}">Lihat Rekap Petugas</button></td><td><button class="pt-link" data-open-detail="${x.kind}">Lihat Detail Pelanggan</button></td></tr>`).join('');
+ $('pantauanNaik').value=pantauanSettings.naik;$('pantauanTurun').value=pantauanSettings.turun;$('pantauanNilaiStandPeriods').value=pantauanSettings.nilaiStandPeriods;$('pantauanMinLbkbPeriods').value=pantauanSettings.minLbkbPeriods;
+}
+function openPantauanSub(mode,kind,returnTo='rekap',staff='',rbm='',track=true){
+ if(track&&(pantauanMode!==mode||pantauanKind!==kind||pantauanReturn!==returnTo||pantauanStaffFilter!==staff||pantauanRbmFilter!==rbm))pushNavHistory();
+ pantauanMode=mode;pantauanKind=kind;pantauanReturn=returnTo;pantauanStaffFilter=staff;pantauanRbmFilter=rbm;pantauanDetailPage=1;pantauanRows=getPantauanData(kind,$('pantauanPeriod').value);
+ ['rekap','petugas','detail','setting','info'].forEach(x=>$('pantauan-'+x).classList.toggle('hidden',x!==mode));document.querySelectorAll('[data-ptnav]').forEach(b=>b.classList.toggle('active',b.dataset.ptnav===mode));
+ if(mode==='petugas')renderPantauanPetugas();if(mode==='detail'){pantauanColumnFilters={};$('pantauanSearch').value='';renderPantauanDetail(staff,rbm);}if(mode==='info')renderPantauanInfo();
+}
+function renderPantauanPetugas(){
+ const groups=new Map();for(const r of pantauanRows){const staff=String(r.staff||'Tidak diketahui');let g=groups.get(staff);if(!g)groups.set(staff,g={staff,name:r.staffName||'',rbm:Object.fromEntries('ABCDEFG'.split('').map(x=>[x,0])),total:0});const rbm=String(r.kodeRbm||'').slice(-1).toUpperCase();if(rbm in g.rbm)g.rbm[rbm]++;g.total++;}
+ $('pantauanPetugasTitle').textContent=`REKAP PER PETUGAS • ${pantauanKind}`;$('pantauanPetugasHead').innerHTML='<tr><th>PETUGAS</th><th>NAMA PETUGAS</th>'+ 'ABCDEFG'.split('').map(x=>`<th>RBM ${x}</th>`).join('')+'<th>JUMLAH</th></tr>';
+ $('pantauanPetugasRows').innerHTML=[...groups.values()].sort((a,b)=>a.staff.localeCompare(b.staff)).map(g=>`<tr><td>${esc(g.staff)}</td><td>${esc(g.name)}</td>${'ABCDEFG'.split('').map(x=>`<td class="num"><button class="pt-link" data-staff="${esc(g.staff)}" data-rbm="${x}">${g.rbm[x]}</button></td>`).join('')}<td class="num"><button class="pt-link" data-staff="${esc(g.staff)}" data-rbm="">${g.total}</button></td></tr>`).join('')||'<tr><td colspan="10">Tidak ada temuan.</td></tr>';
+}
+const PANTAUAN_FIELDS=[['idpel','IDPEL'],['nama','NAMA'],['tarif','TARIF'],['daya','DAYA'],['staff','USER PETUGAS'],['rbm','RBM'],['kdbaca','KODE BACA'],['ketKode','KET KODE BACA'],['stanMeter','STAND METER'],['stanBaca','STAND BACA'],['pemkwh','PEMKWH'],['jamnyala','JAM NYALA'],['pantauanNote','KET PANTAUAN']];
+function displayPemkwh(v){if(v===null||v===undefined||String(v).trim()==='')return '';const n=numVal(v);return Number.isFinite(n)?String(Math.trunc(n)):String(v).split(/[.,]/)[0];}
+function pVal(r,k){return ({idpel:r.idpel,nama:r.nama,tarif:r.tarif,daya:r.daya,staff:r.staff,rbm:String(r.kodeRbm||'').slice(-1),kdbaca:r.kdbaca,ketKode:CODE_DESC[r.kdbaca]||'',stanMeter:r.stanMeter,stanBaca:r.stanBaca,pemkwh:displayPemkwh(r.pemkwh),jamnyala:r.jamnyala,pantauanNote:r.pantauanNote||''})[k]??'';}
+function pantauanSortUI(){
+ const host=$('pantauanSortCriteria');if(!host)return;
+ host.innerHTML=pantauanSortCriteria.map((c,i)=>`<div class="pantauan-sort-row"><span class="small">${i+1}.</span><select class="field" data-pt-sort-field="${i}">${PANTAUAN_FIELDS.map(([k,label])=>`<option value="${k}" ${c.field===k?'selected':''}>${label}</option>`).join('')}</select><select class="field" data-pt-sort-dir="${i}"><option value="asc" ${c.direction==='asc'?'selected':''}>Kecil ke besar / A–Z</option><option value="desc" ${c.direction==='desc'?'selected':''}>Besar ke kecil / Z–A</option></select>${pantauanSortCriteria.length>1?`<button type="button" class="btn secondary" data-pt-sort-remove="${i}">Hapus</button>`:''}</div>`).join('');
+ host.querySelectorAll('[data-pt-sort-field]').forEach(el=>el.onchange=()=>{pantauanSortCriteria[+el.dataset.ptSortField].field=el.value;pantauanDetailPage=1;renderPantauanDetail(pantauanStaffFilter,pantauanRbmFilter)});
+ host.querySelectorAll('[data-pt-sort-dir]').forEach(el=>el.onchange=()=>{pantauanSortCriteria[+el.dataset.ptSortDir].direction=el.value;pantauanDetailPage=1;renderPantauanDetail(pantauanStaffFilter,pantauanRbmFilter)});
+ host.querySelectorAll('[data-pt-sort-remove]').forEach(el=>el.onclick=()=>{pantauanSortCriteria.splice(+el.dataset.ptSortRemove,1);if(!pantauanSortCriteria.length)pantauanSortCriteria=[{field:'idpel',direction:'asc'}];pantauanDetailPage=1;renderPantauanDetail(pantauanStaffFilter,pantauanRbmFilter)});
+}
+function pantauanHeader(label,field,rows){
+ const vals=[...new Set(rows.map(r=>String(pVal(r,field)??'')))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));
+ const selected=pantauanColumnFilters[field];const active=Array.isArray(selected)&&selected.length>0&&selected.length<vals.length;
+ return `<th><div class="excel-th"><span>${label}</span><button type="button" class="excel-filter-btn ${active?'active':''}" data-pt-excel-filter="${field}" title="Filter ${label}">▼</button></div></th>`;
+}
+function openPantauanColumnPopup(field,button,rows){
+ const old=$('pantauanExcelFilterPopup');if(old)old.remove();
+ const vals=[...new Set(rows.map(r=>String(pVal(r,field)??'')))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));
+ const current=pantauanColumnFilters[field],checked=new Set(Array.isArray(current)&&current.length?current:vals);
+ const popup=document.createElement('div');popup.id='pantauanExcelFilterPopup';popup.className='excel-filter-popup';
+ popup.innerHTML=`<b>Filter: ${PANTAUAN_FIELDS.find(x=>x[0]===field)?.[1]||field}</b><input class="field" type="search" id="pantauanExcelFilterSearch" placeholder="Cari nilai..."><div class="filter-count" id="pantauanExcelFilterCount">${checked.size} dari ${vals.length} dipilih</div><div class="excel-filter-options" id="pantauanExcelFilterOptions">${vals.map((v,i)=>`<div class="excel-filter-option"><input type="checkbox" id="ptExcelOpt${i}" value="${esc(v)}" ${checked.has(v)?'checked':''}><label for="ptExcelOpt${i}">${esc(v||'(kosong)')}</label></div>`).join('')}</div><div class="excel-filter-actions"><button type="button" class="btn secondary" id="pantauanExcelSelectAll">Pilih semua</button><button type="button" class="btn secondary" id="pantauanExcelCancel">Batal</button><button type="button" class="btn" id="pantauanExcelApply">Terapkan</button></div><div class="excel-filter-actions"><button type="button" class="btn secondary" id="pantauanExcelClear">Hapus filter kolom ini</button></div>`;
+ document.body.appendChild(popup);const rect=button.getBoundingClientRect();popup.style.left=Math.min(Math.max(8,rect.left-190),window.innerWidth-268)+'px';popup.style.top=Math.max(8,Math.min(rect.bottom+5,window.innerHeight-370))+'px';
+ const opts=$('pantauanExcelFilterOptions'),search=$('pantauanExcelFilterSearch');
+ search.oninput=()=>{const q=search.value.toLowerCase();opts.querySelectorAll('.excel-filter-option').forEach(el=>el.classList.toggle('hidden',!el.textContent.toLowerCase().includes(q)))};
+ const update=()=>{$('pantauanExcelFilterCount').textContent=`${opts.querySelectorAll('input:checked').length} dari ${vals.length} dipilih`};opts.onchange=update;
+ $('pantauanExcelSelectAll').onclick=()=>{const visible=[...opts.querySelectorAll('.excel-filter-option:not(.hidden) input')],all=visible.every(x=>x.checked);visible.forEach(x=>x.checked=!all);update()};
+ $('pantauanExcelCancel').onclick=()=>popup.remove();
+ $('pantauanExcelClear').onclick=()=>{delete pantauanColumnFilters[field];popup.remove();pantauanDetailPage=1;renderPantauanDetail(pantauanStaffFilter,pantauanRbmFilter)};
+ $('pantauanExcelApply').onclick=()=>{const chosen=[...opts.querySelectorAll('input:checked')].map(x=>x.value);if(!chosen.length||chosen.length===vals.length)delete pantauanColumnFilters[field];else pantauanColumnFilters[field]=chosen;popup.remove();pantauanDetailPage=1;renderPantauanDetail(pantauanStaffFilter,pantauanRbmFilter)};
+}
+function ensurePantauanVisibleColumns(){
+ if(!Array.isArray(pantauanVisibleColumns))pantauanVisibleColumns=PANTAUAN_FIELDS.map(([k])=>k);
+}
+function renderPantauanColumnPanel(){
+ ensurePantauanVisibleColumns();
+ $('pantauanColumnChecks').innerHTML=PANTAUAN_FIELDS.map(([k,label])=>`<label class="pantauan-column-check"><input type="checkbox" data-pt-visible-column="${k}" ${pantauanVisibleColumns.includes(k)?'checked':''}>${label}</label>`).join('');
+ $('pantauanColumnChecks').querySelectorAll('[data-pt-visible-column]').forEach(ch=>ch.onchange=()=>{
+  const key=ch.dataset.ptVisibleColumn;
+  if(ch.checked){if(!pantauanVisibleColumns.includes(key))pantauanVisibleColumns.push(key);}
+  else pantauanVisibleColumns=pantauanVisibleColumns.filter(x=>x!==key);
+  renderPantauanDetail(pantauanStaffFilter,pantauanRbmFilter);
+  renderPantauanColumnPanel();
+ });
+}
+function renderPantauanDetail(staff='',rbm=''){
+ let rows=pantauanRows.filter(r=>(!staff||String(r.staff||'')===staff)&&(!rbm||String(r.kodeRbm||'').slice(-1)===rbm));
+ const q=$('pantauanSearch').value.toLowerCase().trim();if(q)rows=rows.filter(r=>PANTAUAN_FIELDS.some(([k])=>String(pVal(r,k)).toLowerCase().includes(q)));
+ rows=rows.filter(r=>Object.entries(pantauanColumnFilters).every(([k,v])=>!Array.isArray(v)||!v.length||v.includes(String(pVal(r,k)??''))));
+ rows.sort((a,b)=>{for(const c of pantauanSortCriteria){const av=String(pVal(a,c.field)??''),bv=String(pVal(b,c.field)??'');const an=Number(av.replace(',','.')),bn=Number(bv.replace(',','.'));let cmp=av!==''&&bv!==''&&Number.isFinite(an)&&Number.isFinite(bn)?an-bn:av.localeCompare(bv,'id',{numeric:true,sensitivity:'base'});if(cmp)return c.direction==='desc'?-cmp:cmp;}return 0;});
+ $('pantauanDetailTitle').textContent=`DETAIL PELANGGAN • ${pantauanKind}${staff?' • '+staff:''}${rbm?' • RBM '+rbm:''}`;
+ pantauanSortUI();
+ const activeFilterCount=Object.values(pantauanColumnFilters).filter(v=>Array.isArray(v)&&v.length).length;
+ $('pantauanFilterStatus').textContent=activeFilterCount?`${activeFilterCount} filter kolom aktif`:'Tidak ada filter kolom aktif';$('clearPantauanFilters').disabled=activeFilterCount===0;
+ $('clearPantauanFilters').onclick=()=>{pantauanColumnFilters={};pantauanDetailPage=1;renderPantauanDetail(staff,rbm)};
+ ensurePantauanVisibleColumns();const visibleFields=PANTAUAN_FIELDS.filter(([k])=>pantauanVisibleColumns.includes(k));$('pantauanDetailHead').innerHTML='<tr>'+visibleFields.map(([k,label])=>pantauanHeader(label,k,rows)).join('')+'</tr>';
+ const size=+$('pantauanPageSize').value||10,pages=Math.max(1,Math.ceil(rows.length/size));pantauanDetailPage=Math.min(pantauanDetailPage,pages);const start=(pantauanDetailPage-1)*size;
+ $('pantauanDetailRows').innerHTML=rows.slice(start,start+size).map(r=>'<tr>'+visibleFields.map(([k])=>k==='idpel'?`<td><button type="button" class="pt-link" data-info-id="${esc(r.idpel)}">${esc(r.idpel)}</button></td>`:`<td title="${esc(pVal(r,k))}">${esc(pVal(r,k))}</td>`).join('')+'</tr>').join('')||`<tr><td colspan="${Math.max(1,visibleFields.length)}">Tidak ada data yang sesuai filter.</td></tr>`;
+ $('pantauanDetailInfo').textContent=`Halaman ${pantauanDetailPage} dari ${pages} • ${rows.length.toLocaleString('id-ID')} data`;
+ $('pantauanDetailHead').querySelectorAll('[data-pt-excel-filter]').forEach(btn=>btn.onclick=()=>openPantauanColumnPopup(btn.dataset.ptExcelFilter,btn,rows));
+}
+
+function openPantauanInfo(id){const clean=String(id||'').trim();if(!clean)return;pantauanInfoBackReturn=pantauanReturn||'rekap';pantauanInfoId=clean;pushNavHistory();pantauanReturn='detail';pantauanMode='info';['rekap','petugas','detail','setting','info'].forEach(x=>$('pantauan-'+x).classList.toggle('hidden',x!=='info'));document.querySelectorAll('[data-ptnav]').forEach(b=>b.classList.toggle('active',b.dataset.ptnav==='info'));renderPantauanInfo();}
+function renderPantauanInfo(){
+ const id=String(pantauanInfoId||'').trim();const history=allRows.filter(r=>String(r.idpel||'').trim()===id).sort((a,b)=>String(b.period||'').localeCompare(String(a.period||'')));
+ const latest=history[0]||{};const pickLatest=k=>{const found=history.find(r=>r[k]!==undefined&&r[k]!==null&&String(r[k]).trim()!=='');return found?found[k]:'';};
+ const fields=[['IDPEL',id],['NAMA',pickLatest('nama')],['TARIF',pickLatest('tarif')],['DAYA',pickLatest('daya')],['ALAMAT',pickLatest('alamat')],['RBM',String(pickLatest('kodeRbm')||'').slice(-1)],['USER PETUGAS',pickLatest('staff')],['NAMA PETUGAS',pickLatest('staffName')]];
+ $('pantauanInfoHeader').innerHTML=fields.map(([label,value])=>`<div class="pantauan-info-item"><span>${label}</span><b>${esc(value||'-')}</b></div>`).join('');
+ $('pantauanInfoRows').innerHTML=history.map(r=>`<tr><td><button type="button" class="lbkb-acmt-period" data-acmt-blth="${esc(r.blth||r.period||'')}" title="Klik untuk melihat foto ACMT periode ini">${esc(fmtPeriod(r.period)||r.period||'')}</button></td><td><b>${esc(r.kdbaca||'')}</b></td><td>${esc(CODE_DESC[r.kdbaca]||'')}</td><td>${esc(r.stanMeter??'')}</td><td>${esc(r.stanBaca??'')}</td><td>${esc(displayPemkwh(r.pemkwh))}</td><td>${esc(r.jamnyala??'')}</td></tr>`).join('')||'<tr><td colspan="7">Tidak ada riwayat hasil baca untuk IDPEL ini.</td></tr>';
+ $('pantauanInfoCount').textContent=`${history.length.toLocaleString('id-ID')} riwayat periode ditemukan untuk IDPEL ${id}.`;
+}
+function exportPantauan(){const p=$('pantauanPeriod').value;if(pantauanMode==='detail'||pantauanMode==='petugas'){const rows=pantauanRows.map(r=>Object.fromEntries(PANTAUAN_FIELDS.map(([k,label])=>[label,pVal(r,k)])));downloadXlsx(`Pantauan_${pantauanKind}_${p}.xlsx`,rows,'Pantauan');}else{const rows=pantauanSummary().map(x=>({PERIODE:p,JENIS_PANTAUAN:x.kind,JUMLAH_TEMUAN:x.rows.length}));downloadXlsx(`Rekap_Pantauan_${p}.xlsx`,rows,'Rekap Pantauan');}}
+
+function renderData(){let p=$('periodData').value,q=$('searchData').value.toLowerCase(),rows=allRows.filter(r=>r.period===p&&(!q||[r.idpel,r.nama,r.kodeRbm,r.staffName,r.kdbaca].join(' ').toLowerCase().includes(q)));let size=+$('pageSize').value,pages=Math.max(1,Math.ceil(rows.length/size));currentPage=Math.min(currentPage,pages);let start=(currentPage-1)*size,part=rows.slice(start,start+size);$('dataRows').innerHTML=part.map((r,i)=>`<tr><td>${start+i+1}</td><td>${esc(r.idpel)}</td><td>${esc(r.blth)}</td><td>${esc(r.nama)}</td><td><b>${esc(r.kdbaca)}</b></td><td>${esc(CODE_DESC[r.kdbaca]||'KODE TIDAK DIKENALI')}</td><td>${esc(r.kodeRbm)}</td><td>${esc(r.staff)}</td><td>${esc(r.staffName||r.staffStatus)}</td><td><button class="btn danger" style="padding:5px 8px" data-del="${esc(r.key)}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="10" class="muted">Tidak ada data pada periode ini.</td></tr>';$('dataSummary').textContent=`${rows.length.toLocaleString('id-ID')} data • ${fmtPeriod(p)||'Belum ada periode'}`;$('pageInfo').textContent=`Halaman ${currentPage} dari ${pages} • ${start+1}-${Math.min(start+size,rows.length)} dari ${rows.length}`;document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('Hapus baris ini?')){try{await deleteKey(b.dataset.del);await reload();toast('Data berhasil dihapus')}catch(e){toast('Gagal menghapus: '+e.message)}}})}
+function renderRekap(){let p=$('periodRekap').value,rows=allRows.filter(r=>r.period===p),counts={};Object.keys(CODE_DESC).forEach(k=>counts[k]=0);rows.forEach(r=>{let k=norm(r.kdbaca).toUpperCase();if(k in counts)counts[k]++;});$('rekapMetrics').innerHTML=`<div><span class="muted small">TOTAL DATA</span><b>${rows.length.toLocaleString('id-ID')}</b></div><div><span class="muted small">KODE TERPAKAI</span><b>${Object.values(counts).filter(x=>x>0).length}</b></div>`;$('rekapRows').innerHTML=Object.entries(CODE_DESC).map(([k,v])=>`<tr><td><b>${k}</b></td><td>${v}</td><td class="num"><span class="clicknum" data-code="${k}">${(counts[k]||0).toLocaleString('id-ID')}</span></td></tr>`).join('');document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{monMode='hasil';monCode=b.dataset.code;$('periodMon').value=p;$('codeFilter').value=monCode;document.querySelector('[data-mtab="hasil"]').click();showPage('monitoring')});renderDetailRekap()}
+function renderDetailRekap(){
+ const current=$('detailCurrentPeriod').value||$('periodRekap').value;
+ const periods=[...new Set(allRows.map(r=>r.period).filter(Boolean))].sort();
+ const earlier=periods.filter(x=>x<current);
+ const previous=$('detailPrevPeriod').value&&$('detailPrevPeriod').value<current?$('detailPrevPeriod').value:(earlier[earlier.length-1]||'');
+ const prevRows=allRows.filter(r=>r.period===previous),curRows=allRows.filter(r=>r.period===current);
+ const pair=r=>`${String(r.idpel).trim()}|${String(r.kdbaca||'').trim().toUpperCase()}`;
+ const prevPairs=new Set(prevRows.map(pair)),curPairs=new Set(curRows.map(pair));
+ let totals={prev:0,baru:0,follow:0,current:0};
+ const body=Object.entries(CODE_DESC).map(([code,desc])=>{
+   const old=prevRows.filter(r=>String(r.kdbaca).toUpperCase()===code);
+   const now=curRows.filter(r=>String(r.kdbaca).toUpperCase()===code);
+   const baru=now.filter(r=>!prevPairs.has(pair(r))).length;
+   const follow=old.filter(r=>!curPairs.has(pair(r))).length;
+   totals.prev+=old.length;totals.baru+=baru;totals.follow+=follow;totals.current+=now.length;
+   const cell=(n,kind)=>`<button class="detail-link" type="button" data-detail-code="${code}" data-detail-kind="${kind}" ${n===0?'':'title="Klik untuk melihat '+n+' data"'}>${n.toLocaleString('id-ID')}</button>`;
+   return `<tr><td><b>${code}</b></td><td>${esc(desc)}</td><td class="num">${cell(old.length,'previous')}</td><td class="num">${cell(baru,'baru')}</td><td class="num">${cell(follow,'follow')}</td><td class="num">${cell(now.length,'current')}</td></tr>`;
+ }).join('');
+ $('detailRekapRows').innerHTML=body+`<tr style="font-weight:800;background:#245e70;color:#fff"><td colspan="2">TOTAL</td><td class="num">${totals.prev.toLocaleString('id-ID')}</td><td class="num">${totals.baru.toLocaleString('id-ID')}</td><td class="num">${totals.follow.toLocaleString('id-ID')}</td><td class="num">${totals.current.toLocaleString('id-ID')}</td></tr>`;
+ // Keep selectors aligned with available periods and chosen current period.
+ const prevEl=$('detailPrevPeriod');
+ if(previous)prevEl.value=previous;
+ prevEl.disabled=!previous;
+ $('detailCurrentPeriod').value=current;
+}
+
+function exportDetailRekap(){
+ const current=$('detailCurrentPeriod').value||$('periodRekap').value;
+ const previous=$('detailPrevPeriod').value;
+ const prevRows=allRows.filter(r=>r.period===previous);
+ const curRows=allRows.filter(r=>r.period===current);
+ const pair=r=>`${String(r.idpel).trim()}|${String(r.kdbaca||'').trim().toUpperCase()}`;
+ const prevPairs=new Set(prevRows.map(pair)),curPairs=new Set(curRows.map(pair));
+ const rows=[];
+ const totals={prev:0,baru:0,follow:0,current:0};
+ Object.entries(CODE_DESC).forEach(([code,desc])=>{
+   const old=prevRows.filter(r=>String(r.kdbaca||'').trim().toUpperCase()===code);
+   const now=curRows.filter(r=>String(r.kdbaca||'').trim().toUpperCase()===code);
+   const baru=now.filter(r=>!prevPairs.has(pair(r))).length;
+   const follow=old.filter(r=>!curPairs.has(pair(r))).length;
+   totals.prev+=old.length;totals.baru+=baru;totals.follow+=follow;totals.current+=now.length;
+   rows.push({PERIODE_SEBELUMNYA:previous,PERIODE_BULAN_INI:current,KDBACA:code,KETERANGAN:desc,JUMLAH_PERIODE_SEBELUMNYA:old.length,BARU:baru,TINDAK_LANJUT:follow,JUMLAH_DI_PERIODE_BULAN_INI:now.length});
+ });
+ rows.push({PERIODE_SEBELUMNYA:previous,PERIODE_BULAN_INI:current,KDBACA:'',KETERANGAN:'TOTAL',JUMLAH_PERIODE_SEBELUMNYA:totals.prev,BARU:totals.baru,TINDAK_LANJUT:totals.follow,JUMLAH_DI_PERIODE_BULAN_INI:totals.current});
+ downloadXlsx(`Rekap_Detail_LBKB_${previous||'tanpa_periode'}_ke_${current}.xlsx`,rows,'Detail LBKB');
+}
+
+function openDetailRekapRows(code,kind){
+ const current=$('detailCurrentPeriod').value||$('periodRekap').value;
+ const previous=$('detailPrevPeriod').value;
+ if(kind==='previous'){
+   if(!previous){toast('Belum ada periode sebelumnya.');return;}
+   monMode='hasil';$('periodMon').value=previous;$('codeFilter').value=code;
+ }else if(kind==='current'){
+   monMode='hasil';$('periodMon').value=current;$('codeFilter').value=code;
+ }else{
+   if(!previous){toast('Belum ada periode sebelumnya untuk dibandingkan.');return;}
+   monMode='progres';$('periodMonPrev').value=previous;$('periodMonCurrent').value=current;$('progressCodeFilter').value=code;$('statusFilter').value=kind==='baru'?'Baru':'Tindak Lanjut';
+ }
+ monPage=1;document.querySelectorAll('[data-mtab]').forEach(x=>x.classList.toggle('active',x.dataset.mtab===monMode));showPage('monitoring');
+}
+function previousPeriod(p){if(!p||p.length!==6)return '';let y=+p.slice(0,4),m=+p.slice(4);m--;if(m===0){m=12;y--}return String(y)+String(m).padStart(2,'0')}
+function progressRows(prev,current,code=''){
+  // Bangun indeks sekali: periode -> pasangan IDPEL+KDBACA.
+  // Hindari allRows.some() berulang yang membuat proses O(jumlah_data²).
+  const pairKey=r=>`${String(r.idpel).trim()}|${String(r.kdbaca).trim().toUpperCase()}`;
+  const byPeriod=new Map();
+  for(const r of allRows){
+    let m=byPeriod.get(r.period);
+    if(!m){m=new Map();byPeriod.set(r.period,m);}
+    m.set(pairKey(r),r);
+  }
+  const oldMap=byPeriod.get(prev)||new Map();
+  const newMap=byPeriod.get(current)||new Map();
+  const currentById=new Map();
+  for(const row of newMap.values()) currentById.set(String(row.idpel).trim(),row);
+  // Simpan juga kode dari periode lalu berdasarkan IDPEL, agar perubahan kode baca tetap terlihat.
+  const previousById=new Map();
+  for(const row of oldMap.values()) previousById.set(String(row.idpel).trim(),row);
+  const out=[];
+  const codeNorm=String(code||'').toUpperCase();
+  const countCache=new Map();
+
+  function consecutiveCount(key,currentPeriod){
+    const cacheKey=`${currentPeriod}|${key}`;
+    if(countCache.has(cacheKey)) return countCache.get(cacheKey);
+    let count=0,p=currentPeriod;
+    while(p){
+      const periodMap=byPeriod.get(p);
+      if(!periodMap||!periodMap.has(key)) break;
+      count++;
+      p=previousPeriod(p);
+    }
+    countCache.set(cacheKey,count);
+    return count;
+  }
+
+  for(const [key,o] of oldMap){
+    if(codeNorm && String(o.kdbaca).toUpperCase()!==codeNorm) continue;
+    const n=newMap.get(key);
+    if(!n){
+      out.push({idpel:o.idpel,nama:o.nama,kdbaca:o.kdbaca,previous:o,previousById:o,current:null,currentById:currentById.get(String(o.idpel).trim())||null,currentCode:currentById.get(String(o.idpel).trim())?.kdbaca||'',staff:o.staff,staffName:o.staffName,status:'Tindak Lanjut',progress:0,previousPeriod:prev,currentPeriod:current,kodeRbm:o.kodeRbm,alamat:o.alamat});
+    }else{
+      const count=consecutiveCount(key,current);
+      out.push({idpel:n.idpel,nama:n.nama,kdbaca:n.kdbaca,previous:o,previousById:o,current:n,currentById:n,currentCode:n.kdbaca,staff:n.staff,staffName:n.staffName,status:'Progres',progress:count,previousPeriod:prev,currentPeriod:current,kodeRbm:n.kodeRbm,alamat:n.alamat});
+    }
+  }
+  for(const [key,n] of newMap){
+    if(oldMap.has(key)) continue;
+    if(codeNorm && String(n.kdbaca).toUpperCase()!==codeNorm) continue;
+    out.push({idpel:n.idpel,nama:n.nama,kdbaca:n.kdbaca,previous:null,previousById:previousById.get(String(n.idpel).trim())||null,current:n,currentById:n,currentCode:n.kdbaca,staff:n.staff,staffName:n.staffName,status:'Baru',progress:1,previousPeriod:prev,currentPeriod:current,kodeRbm:n.kodeRbm,alamat:n.alamat});
+  }
+  return out;
+}
+function progressFilterValue(row,field){
+ const latest=row.currentById||row.current||row;
+ const old=row.previous||row.previousById||{};
+ const values={
+  idpel:row.idpel,nama:row.nama,tarif:latest.tarif??row.tarif,daya:latest.daya??row.daya,
+  kdbaca:row.kdbaca,keterangan:CODE_DESC[row.kdbaca]||'Tidak dikenali',
+  kodeLalu:old.kdbaca||'-',kodeSekarang:row.currentCode||row.current?.kdbaca||row.kdbaca||'-',
+  stanMeter:latest.stanMeter,stanBaca:latest.stanBaca,pemkwh:latest.pemkwh,jamnyala:latest.jamnyala,
+  pantauan:pantauanValue(latest),staff:row.staff||latest.staff,staffName:row.staffName||latest.staffName,status:row.status||'-',progress:row.progress??0
+ };
+ return String(values[field]??'').trim()||'(Kosong)';
+}
+function pantauanValue(row){
+ const meter=String(row?.stanMeter??'').trim(),baca=String(row?.stanBaca??'').trim();
+ if(!meter&&!baca)return '-';
+ return meter===baca?'OK':'PANTAU';
+}
+
+function activeProgressFilterCount(){return Object.values(progressColumnFilters).filter(v=>Array.isArray(v)&&v.length).length;}
+function updateProgressFilterTools(){
+ const active=activeProgressFilterCount();
+ $('progressExcelFilterTools').classList.remove('hidden');
+ $('progressFilterCount').textContent=active?`${active} filter kolom aktif`:'Tidak ada filter kolom aktif';
+ $('clearProgressFilters').disabled=!active;
+}
+function applyProgressColumnFilters(rows){
+ return rows.filter(row=>Object.entries(progressColumnFilters).every(([field,selected])=>!Array.isArray(selected)||!selected.length||selected.includes(progressFilterValue(row,field))));
+}
+function progressHeader(label,field,rows){
+ const vals=[...new Set(rows.map(r=>progressFilterValue(r,field)))].sort((a,b)=>a.localeCompare(b,'id'));
+ const selected=progressColumnFilters[field];
+ const active=Array.isArray(selected)&&selected.length>0&&selected.length<vals.length;
+ return `<th><div class="excel-th"><span>${label}</span><button type="button" class="excel-filter-btn ${active?'active':''}" data-excel-filter="${field}" title="Filter ${label}">▼</button></div></th>`;
+}
+function closeExcelFilterPopup(){const popup=$('excelFilterPopup');if(popup)popup.remove();}
+function openExcelFilterPopup(field,button,rows){
+ closeExcelFilterPopup();
+ const vals=[...new Set(rows.map(r=>progressFilterValue(r,field)))].sort((a,b)=>a.localeCompare(b,'id'));
+ const current=progressColumnFilters[field];
+ const checkedSet=Array.isArray(current)&&current.length?new Set(current):new Set(vals);
+ const popup=document.createElement('div');popup.id='excelFilterPopup';popup.className='excel-filter-popup';
+ popup.innerHTML=`<b>Filter: ${PROGRESS_FILTER_FIELDS[field]}</b><input class="field" type="search" id="excelFilterSearch" placeholder="Cari nilai..."><div class="filter-count" id="excelFilterValueCount">${checkedSet.size} dari ${vals.length} dipilih</div><div class="excel-filter-options" id="excelFilterOptions">${vals.map((v,i)=>`<div class="excel-filter-option"><input type="checkbox" id="excelOpt${i}" value="${esc(v)}" ${checkedSet.has(v)?'checked':''}><label for="excelOpt${i}">${esc(v)}</label></div>`).join('')}</div><div class="excel-filter-actions"><button type="button" class="btn secondary" id="excelFilterSelectAll">Pilih semua</button><button type="button" class="btn secondary" id="excelFilterCancel">Batal</button><button type="button" class="btn" id="excelFilterApply">Terapkan</button></div><div class="excel-filter-actions"><button type="button" class="btn secondary" id="excelFilterClear">Hapus filter kolom ini</button></div>`;
+ document.body.appendChild(popup);
+ const rect=button.getBoundingClientRect();const left=Math.min(Math.max(8,rect.left-190),window.innerWidth-268);const top=Math.min(rect.bottom+5,window.innerHeight-370);popup.style.left=left+'px';popup.style.top=Math.max(8,top)+'px';
+ const options=$('excelFilterOptions'),search=$('excelFilterSearch');
+ search.oninput=()=>{const q=search.value.toLowerCase();options.querySelectorAll('.excel-filter-option').forEach(el=>el.classList.toggle('hidden',!el.textContent.toLowerCase().includes(q)));};
+ const updateCount=()=>{const boxes=[...options.querySelectorAll('input[type=checkbox]')];$('excelFilterValueCount').textContent=`${boxes.filter(x=>x.checked).length} dari ${boxes.length} dipilih`;};
+ options.onchange=updateCount;
+ $('excelFilterSelectAll').onclick=()=>{const visible=[...options.querySelectorAll('.excel-filter-option:not(.hidden) input')];const all=visible.every(x=>x.checked);visible.forEach(x=>x.checked=!all);updateCount();};
+ $('excelFilterCancel').onclick=closeExcelFilterPopup;
+ $('excelFilterClear').onclick=()=>{delete progressColumnFilters[field];closeExcelFilterPopup();monPage=1;renderMonitoring();};
+ $('excelFilterApply').onclick=()=>{const chosen=[...options.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);if(chosen.length===vals.length||chosen.length===0)delete progressColumnFilters[field];else progressColumnFilters[field]=chosen;closeExcelFilterPopup();monPage=1;renderMonitoring();};
+}
+function previousAvailablePeriod(period){
+ const periods=[...new Set(allRows.map(r=>r.period).filter(Boolean))].sort();
+ const earlier=periods.filter(p=>p<period);
+ return earlier.length?earlier[earlier.length-1]:'';
+}
+function previousPeriodIndex(period){
+ const prior=previousAvailablePeriod(period),byId=new Map();
+ if(!prior)return byId;
+ for(const row of allRows){
+  if(row.period!==prior)continue;
+  byId.set(String(row.idpel).trim(),row);
+ }
+ return byId;
+}
+function renderMonitoring(){
+ let p=$('periodMon').value,q=$('searchMon').value.toLowerCase();
+ const isProgress=monMode==='progres';
+ $('periodMonWrap').classList.toggle('hidden',isProgress);
+ $('codeFilterWrap').classList.toggle('hidden',isProgress);
+ $('progressPeriodWrap').classList.toggle('hidden',!isProgress);
+ $('progressCurrentWrap').classList.toggle('hidden',!isProgress);
+ $('progressCodeWrap').classList.toggle('hidden',!isProgress);
+ $('statusFilterWrap').classList.toggle('hidden',!isProgress);
+ $('progressHint').classList.toggle('hidden',!isProgress);
+ updateProgressFilterTools();
+ let rows,progressAll=[];
+ if(!isProgress){
+  let code=$('codeFilter').value;
+  const previousById=previousPeriodIndex(p);
+  rows=allRows.filter(r=>r.period===p&&(!code||r.kdbaca===code)).map(r=>({...r,current:r,currentById:r,previousById:previousById.get(String(r.idpel).trim())||null,currentCode:r.kdbaca,status:'-'}));
+ }else{
+  let prev=$('periodMonPrev').value,cur=$('periodMonCurrent').value,code=$('progressCodeFilter').value,st=$('statusFilter').value;
+  progressAll=progressRows(prev,cur,code);
+  rows=st?progressAll.filter(r=>r.status===st):progressAll;
+ }
+ // Ambang JAM NYALA: hanya tampilkan nilai yang lebih besar dari angka yang dimasukkan.
+ const threshold=Number($('jamNyalaMin').value);
+ const hasThreshold=$('jamNyalaMin').value.trim()!==''&&Number.isFinite(threshold);
+ if(hasThreshold) rows=rows.filter(r=>{const d=r.currentById||r.current||r.previous||r;const v=Number(String(d.jamnyala??'').replace(',','.'));return Number.isFinite(v)&&v>threshold;});
+ rows=applyProgressColumnFilters(rows);
+ rows=rows.filter(r=>[r.idpel,r.nama,r.kodeRbm,r.staff,r.staffName,r.status,r.kdbaca,r.tarif,r.daya].join(' ').toLowerCase().includes(q));
+ const filterRows=rows;
+ const fields=['idpel','nama','tarif','daya','kdbaca','keterangan','kodeLalu','kodeSekarang','stanMeter','stanBaca','pemkwh','jamnyala','pantauan','staff','staffName'];
+ let headers='<tr><th>NO</th>'+fields.map(f=>progressHeader(PROGRESS_FILTER_FIELDS[f],f,filterRows)).join('')+(isProgress?progressHeader('STATUS','status',filterRows)+progressHeader('HITUNGAN PROGRES','progress',filterRows):'')+'</tr>';
+ $('monHead').innerHTML=headers;
+ let size=10,pages=Math.max(1,Math.ceil(rows.length/size));monPage=Math.min(monPage,pages);let start=(monPage-1)*size,part=rows.slice(start,start+size);
+ $('monRows').innerHTML=part.map((r,i)=>{
+  const latest=r.currentById||r.current||r.previous||r;
+  const vals=[r.idpel,r.nama,latest.tarif,latest.daya,r.kdbaca,CODE_DESC[r.kdbaca]||'Tidak dikenali',r.previous?.kdbaca||r.previousById?.kdbaca||'-',r.currentCode||r.current?.kdbaca||r.kdbaca||'-',latest.stanMeter,latest.stanBaca,latest.pemkwh,latest.jamnyala,pantauanValue(latest),r.staff||latest.staff,r.staffName||latest.staffName];
+  return '<tr><td>'+(start+i+1)+'</td>'+vals.map((v,j)=>`<td>${j===4?'<b>'+esc(v??'')+'</b>':esc(v??'')}</td>`).join('')+(isProgress?`<td><span class="pill ${r.status==='Tindak Lanjut'?'warn':r.status==='Baru'?'info':'ok'}">${esc(r.status)}</span></td><td>${r.progress||0}</td>`:'')+'</tr>';
+ }).join('')||`<tr><td colspan="${1+fields.length+(isProgress?2:0)}">Tidak ada data untuk pilihan periode/filter tersebut.</td></tr>`;
+ $('monPageInfo').textContent=`Halaman ${monPage} dari ${pages} • ${rows.length.toLocaleString('id-ID')} data`;
+ if(isProgress){let all=progressAll||[];let stats={tl:all.filter(r=>r.status==='Tindak Lanjut').length,progres:all.filter(r=>r.status==='Progres').length,baru:all.filter(r=>r.status==='Baru').length};$('progressStats').innerHTML=`<div class="card stat"><div class="k">TINDAK LANJUT</div><div class="n" style="color:#b45309">${stats.tl.toLocaleString('id-ID')}</div></div><div class="card stat"><div class="k">PROGRES</div><div class="n" style="color:#15803d">${stats.progres.toLocaleString('id-ID')}</div></div><div class="card stat"><div class="k">BARU</div><div class="n" style="color:#2563eb">${stats.baru.toLocaleString('id-ID')}</div></div><div class="card stat"><div class="k">TOTAL STATUS</div><div class="n">${(stats.tl+stats.progres+stats.baru).toLocaleString('id-ID')}</div></div>`}
+ else $('progressStats').innerHTML='';
+ updateProgressFilterTools();
+}
+
+function exportData(){
+ const p=$('periodData').value;
+ const q=$('searchData').value.toLowerCase().trim();
+ const rows=allRows.filter(r=>r.period===p&&(!q||[r.idpel,r.nama,r.kodeRbm,r.staffName,r.kdbaca].join(' ').toLowerCase().includes(q)));
+ if(!rows.length){toast('Tidak ada data untuk diekspor pada periode/pencarian ini.');return;}
+ const output=rows.map((r,i)=>({
+  NO:i+1,IDPEL:r.idpel,BLTH:r.blth,NAMA:r.nama,ALAMAT:r.alamat||'',
+  TARIF:r.tarif||'',DAYA:r.daya??'',KDBACA:r.kdbaca,
+  KETERANGAN:CODE_DESC[r.kdbaca]||'KODE TIDAK DIKENALI',
+  KODE_RBM:r.kodeRbm||'',TGLBACA:r.tglbaca||'',
+  STAN_METER:r.stanMeter??'',STAN_BACA:r.stanBaca??'',
+  PEMKWH:r.pemkwh??'',JAMNYALA:r.jamnyala??'',
+  PETUGAS:r.staff||'',NAMA_PETUGAS:r.staffName||''
+ }));
+ downloadXlsx(`Data_LBKB_${p||'semua'}${q?'_hasil_pencarian':''}.xlsx`,output,'Data LBKB');
+}
+function downloadXlsx(name,rows,sheet='Data'){if(!window.XLSX){toast('Pustaka Excel belum termuat. Periksa internet.');return}let ws=XLSX.utils.json_to_sheet(rows);let wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,sheet);XLSX.writeFile(wb,name)}
+function exportRekap(){let p=$('periodRekap').value,rows=allRows.filter(r=>r.period===p),counts={};Object.keys(CODE_DESC).forEach(k=>counts[k]=0);rows.forEach(r=>{if(r.kdbaca in counts)counts[r.kdbaca]++});downloadXlsx(`Rekap_LBKB_${p}.xlsx`,Object.entries(CODE_DESC).map(([k,v])=>({PERIODE:p,KODE:k,KETERANGAN:v,JUMLAH:counts[k]})),'Rekap')}
+function exportMon(){
+ let rows;
+ const detail=(r,prev='',cur='')=>{const d=r.currentById||r.current||r.previous||r;return {PERIODE_LALU:prev,PERIODE_SEKARANG:cur,IDPEL:r.idpel,NAMA:r.nama,TARIF:d.tarif||'',DAYA:d.daya||'',KDBACA:r.kdbaca,KETERANGAN:CODE_DESC[r.kdbaca]||'',KODE_LAMA:r.previous?.kdbaca||r.previousById?.kdbaca||'',KODE_SEKARANG:r.currentCode||r.current?.kdbaca||r.kdbaca||'',STAN_METER:d.stanMeter??'',STAN_BACA:d.stanBaca??'',PEMKWH:d.pemkwh??'',JAMNYALA:d.jamnyala??'',PANTAUAN:pantauanValue(d),PETUGAS:r.staff||d.staff,NAMA_PETUGAS:r.staffName||d.staffName,STATUS:r.status||'',HITUNGAN_PROGRES:r.progress||0};};
+ if(monMode==='progres'){
+  let prev=$('periodMonPrev').value,cur=$('periodMonCurrent').value,code=$('progressCodeFilter').value,st=$('statusFilter').value;
+  rows=progressRows(prev,cur,code).filter(r=>!st||r.status===st).filter(r=>{const t=$('jamNyalaMin').value.trim(),d=r.currentById||r.current||r.previous||r;return !t||(Number(d.jamnyala)>Number(t));}).filter(r=>applyProgressColumnFilters([r]).length).map(r=>detail(r,prev,cur));
+ }else{
+  let p=$('periodMon').value,previousById=previousPeriodIndex(p);rows=allRows.filter(r=>r.period===p&&(!$('codeFilter').value||r.kdbaca===$('codeFilter').value)).map(r=>({...r,current:r,currentById:r,previousById:previousById.get(String(r.idpel).trim())||null,currentCode:r.kdbaca,status:'-'})).filter(r=>{const t=$('jamNyalaMin').value.trim(),d=r.current;return !t||(Number(d.jamnyala)>Number(t));}).filter(r=>applyProgressColumnFilters([r]).length).map(r=>detail(r,previousAvailablePeriod(p),p));
+ }
+ downloadXlsx(`Monitoring_LBKB_${monMode==='progres'?$('periodMonPrev').value+'_ke_'+$('periodMonCurrent').value:$('periodMon').value}.xlsx`,rows,'Monitoring');
+}
+function headerKey(v){return String(v??'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function parseFile(file){return new Promise((resolve,reject)=>{let fr=new FileReader();fr.onload=e=>{try{let wb=XLSX.read(e.target.result,{type:'array',cellDates:true});let found=[];for(const sn of wb.SheetNames){const ws=wb.Sheets[sn],matrix=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});let hi=matrix.findIndex(row=>{const keys=row.map(headerKey);return keys.includes('IDPEL')&&keys.includes('BLTH')&&(keys.includes('KDBACA')||keys.includes('KODEBACA'))&&keys.includes('KODERBM')});if(hi<0)continue;const headers=matrix[hi].map(headerKey);for(let ri=hi+1;ri<matrix.length;ri++){const vals=matrix[ri];if(!vals||!vals.some(v=>String(v??'').trim()))continue;const obj={};headers.forEach((h,i)=>{if(h)obj[h]=vals[i]??''});found.push(obj)}}if(!found.length)throw new Error('Header tabel tidak ditemukan. Pastikan ada kolom IDPEL, BLTH, KD BACA/KODE BACA, dan KODE RBM.');resolve(found)}catch(err){reject(err)}};fr.onerror=reject;fr.readAsArrayBuffer(file)})}
+function pick(r,...keys){for(const k of keys){const v=r[headerKey(k)];if(v!==undefined&&v!==null&&String(v).trim()!=='')return v}return ''}
+$('excelFile').onchange=async e=>{const files=[...(e.target.files||[])];if(!files.length)return;try{let combined=[];for(const f of files){const data=await parseFile(f);combined.push(...data.map(r=>({...r,__source:f.name})));}const override=$('importPeriod').value;pendingRows=combined.map(r=>{const rbm=norm(pick(r,'KODE RBM','KODE_RBM')).toUpperCase(),staff=staffOf(rbm),blth=periodOf(pick(r,'BLTH','PERIODE')),period=override==='auto'?blth:override,id=norm(pick(r,'IDPEL'));return {period,nomor:pick(r,'NO','NOMOR'),idpel:id,blth,nama:norm(pick(r,'NAMA')),alamat:norm(pick(r,'ALAMAT')),tarif:norm(pick(r,'TARIF')),daya:pick(r,'DAYA'),kdbaca:norm(pick(r,'KD BACA','KODE BACA','KDBACA')).toUpperCase(),kodeRbm:rbm,tglbaca:pick(r,'TGL BACA','TGLBACA','TANGGAL BACA'),stanLalu:pick(r,'STAN LALU','STANLALU'),stanMeter:pick(r,'STAN METER','STANMETER'),stanBaca:pick(r,'STAN BACA','STANBACA'),pemkwh:pick(r,'PEM KWH','PEMKWH','PEMAKAIAN KWH'),jamnyala:pick(r,'JAMNYALA','JAM NYALA'),latitude:pick(r,'LATITUDE','LAT'),longitude:pick(r,'LONGITUDE','LONG'),akurasi:pick(r,'AKURASI'),petugasKode:pick(r,'PETUGAS'),staff:staff.staff,staffName:staff.staffName,staffStatus:staff.staffStatus}}).filter(r=>r.idpel&&r.period&&r.kdbaca&&r.kodeRbm);let periodSet=[...new Set(pendingRows.map(r=>r.period))].sort();const recognized=pendingRows.filter(r=>r.staff).length;$('importPreview').innerHTML=`<b>${files.map(f=>esc(f.name)).join('<br>')}</b><br>${pendingRows.length.toLocaleString('id-ID')} baris valid siap diimpor • Periode: ${periodSet.map(fmtPeriod).join(', ')}<br>Petugas dikenali: ${recognized.toLocaleString('id-ID')} • Tidak dikenali: ${(pendingRows.length-recognized).toLocaleString('id-ID')}<br><span class="muted">Baris judul dan baris TOTAL pada file rekap otomatis dilewati.</span>`;$('processImport').disabled=!pendingRows.length}catch(err){pendingRows=[];$('importPreview').textContent='Gagal membaca file: '+err.message;$('processImport').disabled=true}};
+$('processImport').onclick=async()=>{if(!pendingRows.length)return;let b=$('processImport');b.disabled=true;b.textContent='Memproses...';try{const result=await putMany(pendingRows);await reload();$('importModal').classList.add('hidden');$('excelFile').value='';pendingRows=[];toast(`Impor selesai: ${result.added.toLocaleString('id-ID')} data baru ditambahkan, ${result.skipped.toLocaleString('id-ID')} data duplikat dilewati.`)}catch(e){toast('Impor gagal: '+e.message)}finally{b.disabled=false;b.textContent='Proses Impor'}};
+async function reload(){allRows=await getAll();refreshPeriods();renderData();if(activePage==='rekap')renderRekap();if(activePage==='monitoring')renderMonitoring();if(activePage==='pantauan')renderPantauan()}
+$('openImport').onclick=()=>{$('excelFile').value='';$('importPreview').textContent='';$('processImport').disabled=true;$('importModal').classList.remove('hidden')};['closeImport','cancelImport'].forEach(id=>$(id).onclick=()=>$('importModal').classList.add('hidden'));document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{const target=b.dataset.page,wasPantauan=activePage==='pantauan';showPage(target);if(target==='pantauan')openPantauanSub('rekap',pantauanKind,'rekap','','',wasPantauan)});
+ document.querySelectorAll('[data-ptnav]').forEach(b=>b.onclick=()=>{const alreadyPantauan=activePage==='pantauan';if(!alreadyPantauan)showPage('pantauan');if(b.dataset.ptnav==='info'){if(pantauanInfoId)openPantauanSub('info',pantauanKind,'detail','','',alreadyPantauan);else toast('Pilih IDPEL dari tabel Detail Pelanggan terlebih dahulu.');}else openPantauanSub(b.dataset.ptnav,pantauanKind,'rekap','','',alreadyPantauan)});
+ $('pantauanNavToggle').onclick=()=>{const sub=$('pantauanSubnav');sub.classList.toggle('collapsed');$('pantauanNavToggle').textContent=sub.classList.contains('collapsed')?'▸':'▾'};
+ let sidebarMode='auto'; // 'auto' = mengikuti kursor tepi, 'locked' = terkunci terbuka
+ const sidebarOpen=()=>!$('appShell').classList.contains('sidebar-collapsed');
+ const setSidebar=(open)=>{const shell=$('appShell');shell.classList.toggle('sidebar-collapsed',!open);$('sidebarToggle').textContent=open?'‹':'›';$('sidebarToggle').setAttribute('aria-label',open?'Kunci/tutup sidebar':'Tampilkan dan kunci sidebar');$('sidebarToggle').title=open?'Klik untuk menutup dan mengaktifkan mode otomatis':'Klik untuk membuka dan mengunci sidebar';};
+ // Klik panah saat tertutup: buka dan kunci. Klik saat terbuka: tutup dan aktifkan mode otomatis.
+ $('sidebarToggle').onclick=()=>{if(sidebarOpen()){sidebarMode='auto';setSidebar(false);}else{sidebarMode='locked';setSidebar(true);}};
+ const revealSidebar=()=>{if(sidebarMode==='auto'&&!sidebarOpen())setSidebar(true)};
+ const hideSidebar=()=>{if(sidebarMode==='auto'&&sidebarOpen())setSidebar(false)};
+ $('sidebarEdge').addEventListener('mouseenter',revealSidebar);
+ $('sidebarEdge').addEventListener('mousemove',e=>{if(e.clientX<=0)revealSidebar();});
+ // Pemicu otomatis hanya aktif pada tepi paling kiri layar, bukan pada tombol panah.
+ document.addEventListener('mousemove',e=>{if(e.clientX<=0)revealSidebar();});
+ // Jangan tutup sidebar saat pointer berpindah dari panel ke tombol panah.
+ $('appSidebar').addEventListener('mouseleave',e=>{if(e.relatedTarget===$('sidebarToggle')||$('sidebarToggle').contains(e.relatedTarget))return;if(e.clientX>0)hideSidebar()});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeExcelFilterPopup();return;}
+  const el=e.target;const editing=el&&(el.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));if(editing)return;
+  if(e.key==='Backspace'&&!e.altKey&&!e.ctrlKey&&!e.metaKey){if(pageBackStack.length){e.preventDefault();e.stopImmediatePropagation();pageForwardStack.push(navSnapshot());restoreNavSnapshot(pageBackStack.pop());}}
+  else if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='y'){if(pageForwardStack.length){e.preventDefault();e.stopImmediatePropagation();pageBackStack.push(navSnapshot());restoreNavSnapshot(pageForwardStack.pop());}}
+ },true);
+
+ $('pantauanPeriod').onchange=()=>{pantauanColumnFilters={};renderPantauan();if(pantauanMode!=='rekap'&&pantauanMode!=='setting')openPantauanSub(pantauanMode,pantauanKind,pantauanReturn)};
+ $('pantauanRekapRows').addEventListener('click',e=>{const a=e.target.closest('[data-open-staff]'),b=e.target.closest('[data-open-detail]');if(a)openPantauanSub('petugas',a.dataset.openStaff);if(b)openPantauanSub('detail',b.dataset.openDetail)});
+ $('pantauanPetugasRows').addEventListener('click',e=>{const b=e.target.closest('[data-staff]');if(b)openPantauanSub('detail',pantauanKind,'petugas',b.dataset.staff,b.dataset.rbm)});
+ $('pantauanDetailRows').addEventListener('click',e=>{const b=e.target.closest('[data-info-id]');if(b)openPantauanInfo(b.dataset.infoId)});
+ $('backPantauanFromInfo').onclick=()=>openPantauanSub('detail',pantauanKind,pantauanInfoBackReturn,pantauanStaffFilter,pantauanRbmFilter);
+ $('backPantauanRekap').onclick=()=>openPantauanSub('rekap',pantauanKind);$('backPantauanFromDetail').onclick=()=>openPantauanSub(pantauanReturn==='petugas'?'petugas':'rekap',pantauanKind);
+ $('pantauanSearch').oninput=()=>{pantauanDetailPage=1;renderPantauanDetail(pantauanStaffFilter,pantauanRbmFilter)};$('pantauanPageSize').onchange=()=>{pantauanDetailPage=1;renderPantauanDetail(pantauanStaffFilter,pantauanRbmFilter)};$('pantauanDetailPrev').onclick=()=>{pantauanDetailPage=Math.max(1,pantauanDetailPage-1);renderPantauanDetail(pantauanStaffFilter,pantauanRbmFilter)};$('pantauanDetailNext').onclick=()=>{pantauanDetailPage++;renderPantauanDetail(pantauanStaffFilter,pantauanRbmFilter)};
+ $('togglePantauanColumns').onclick=()=>{const panel=$('pantauanColumnPanel');panel.classList.toggle('hidden');if(!panel.classList.contains('hidden'))renderPantauanColumnPanel()};
+ $('pantauanColumnsAll').onclick=()=>{pantauanVisibleColumns=PANTAUAN_FIELDS.map(([k])=>k);renderPantauanDetail(pantauanStaffFilter,pantauanRbmFilter);renderPantauanColumnPanel()};
+ $('pantauanColumnsNone').onclick=()=>{pantauanVisibleColumns=[];renderPantauanDetail(pantauanStaffFilter,pantauanRbmFilter);renderPantauanColumnPanel()};
+ $('addPantauanSort').onclick=()=>{if(pantauanSortCriteria.length<3){pantauanSortCriteria.push({field:'idpel',direction:'asc'});renderPantauanDetail(pantauanStaffFilter,pantauanRbmFilter)}};
+ $('clearPantauanSort').onclick=()=>{pantauanSortCriteria=[{field:'idpel',direction:'asc'}];renderPantauanDetail(pantauanStaffFilter,pantauanRbmFilter)};
+ $('savePantauanSettings').onclick=()=>{if(savePantauanSettings()){renderPantauan();if(pantauanMode==='detail')openPantauanSub('detail',pantauanKind,pantauanReturn,pantauanStaffFilter,pantauanRbmFilter,false);}};$('downloadPantauan').onclick=exportPantauan;
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(b.dataset.tab!==(document.querySelector('[data-tab].active')?.dataset.tab||'hasil'))pushNavHistory();document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('tab-hasil').classList.toggle('hidden',b.dataset.tab!=='hasil');$('tab-input').classList.toggle('hidden',b.dataset.tab!=='input')});document.querySelectorAll('[data-mtab]').forEach(b=>b.onclick=()=>{if(monMode!==b.dataset.mtab)pushNavHistory();monMode=b.dataset.mtab;monPage=1;document.querySelectorAll('[data-mtab]').forEach(x=>x.classList.toggle('active',x===b));renderMonitoring()});
+['periodData','searchData','pageSize'].forEach(id=>$(id).addEventListener('change',()=>{currentPage=1;renderData()}));$('searchData').addEventListener('input',()=>{currentPage=1;renderData()});$('periodRekap').onchange=()=>{const ps=[...new Set(allRows.map(r=>r.period).filter(Boolean))].sort();const cur=$('periodRekap').value;const earlier=ps.filter(x=>x<cur);$('detailCurrentPeriod').value=cur;$('detailPrevPeriod').value=earlier[earlier.length-1]||'';renderRekap()};$('detailCurrentPeriod').onchange=()=>{$('periodRekap').value=$('detailCurrentPeriod').value;const ps=[...new Set(allRows.map(r=>r.period).filter(Boolean))].sort(),cur=$('detailCurrentPeriod').value,earlier=ps.filter(x=>x<cur);$('detailPrevPeriod').value=earlier[earlier.length-1]||'';renderRekap()};$('detailPrevPeriod').onchange=renderDetailRekap;$('detailRekapRows').addEventListener('click',e=>{const b=e.target.closest('[data-detail-code]');if(b)openDetailRekapRows(b.dataset.detailCode,b.dataset.detailKind)});['periodMon','codeFilter','periodMonPrev','periodMonCurrent','progressCodeFilter','statusFilter'].forEach(id=>$(id).onchange=()=>{monPage=1;renderMonitoring()});$('searchMon').oninput=()=>{monPage=1;renderMonitoring()};$('monHead').addEventListener('click',e=>{const btn=e.target.closest('[data-excel-filter]');if(!btn)return;let source;if(monMode==='progres'){source=progressRows($('periodMonPrev').value,$('periodMonCurrent').value,$('progressCodeFilter').value)}else{const selectedPeriod=$('periodMon').value,previousById=previousPeriodIndex(selectedPeriod);source=allRows.filter(r=>r.period===selectedPeriod&&(!$('codeFilter').value||r.kdbaca===$('codeFilter').value)).map(r=>({...r,current:r,currentById:r,previousById:previousById.get(String(r.idpel).trim())||null,currentCode:r.kdbaca,status:'-'}));}openExcelFilterPopup(btn.dataset.excelFilter,btn,source);});$('clearProgressFilters').onclick=()=>{Object.keys(progressColumnFilters).forEach(k=>delete progressColumnFilters[k]);$('jamNyalaMin').value='';monPage=1;renderMonitoring()};$('jamNyalaMin').oninput=()=>{monPage=1;renderMonitoring()};$('prevPage').onclick=()=>{currentPage=Math.max(1,currentPage-1);renderData()};$('nextPage').onclick=()=>{currentPage++;renderData()};$('monPrev').onclick=()=>{monPage=Math.max(1,monPage-1);renderMonitoring()};$('monNext').onclick=()=>{monPage++;renderMonitoring()};$('downloadData').onclick=exportData;$('downloadRekap').onclick=exportRekap;$('downloadDetailRekap').onclick=exportDetailRekap;$('downloadMonitoring').onclick=exportMon;document.addEventListener('click',e=>{if($('excelFilterPopup')&&!e.target.closest('#excelFilterPopup')&&!e.target.closest('[data-excel-filter]'))closeExcelFilterPopup();});$('deletePeriod').onclick=async()=>{let p=$('periodData').value;if(p&&confirm(`Hapus SELURUH data periode ${fmtPeriod(p)}? Tindakan ini tidak dapat dibatalkan.`)){try{await deletePeriod(p);await reload();toast('Seluruh data periode berhasil dihapus')}catch(e){toast('Gagal menghapus periode: '+e.message)}}};
+$('backupData').onclick=async()=>{try{await backupData()}catch(e){toast('Backup gagal: '+e.message)}};
+$('restoreDataBtn').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{const file=e.target.files?.[0];try{await restoreData(file)}catch(err){toast('Pemulihan gagal: '+err.message)}finally{e.target.value='';}};
+$('refreshLocal').onclick=async()=>{try{await reload();toast('Data lokal berhasil dimuat ulang.')}catch(e){toast('Gagal memuat data: '+e.message)}};
+loadPantauanSettings();
+(async()=>{try{await openDB();await reload();let opts='<option value="">Semua Kode</option>'+Object.entries(CODE_DESC).map(([k,v])=>`<option value="${k}">${k} - ${v}</option>`).join('');$('codeFilter').innerHTML=opts;$('progressCodeFilter').innerHTML=opts;$('dbStatus').textContent='Penyimpanan lokal aktif';}catch(e){$('dbStatus').textContent='Database lokal bermasalah';toast(e.message);console.error(e);}})();
+})();
+
+</script>
+<div id="lbkbAcmtGalleryModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="lbkbAcmtTitle">
+ <div class="lbkb-acmt-box">
+  <div class="lbkb-acmt-head"><div><b id="lbkbAcmtTitle">GALERI FOTO ACMT</b><div id="lbkbAcmtSubtitle" style="font-size:12px;color:#64748b;margin-top:4px"></div></div><button type="button" class="btn secondary" id="lbkbAcmtClose">TUTUP</button></div>
+  <div class="lbkb-acmt-body"><div id="lbkbAcmtStatus" class="lbkb-acmt-status">Pilih periode untuk melihat foto.</div><div id="lbkbAcmtGrid" class="lbkb-acmt-grid"></div></div>
+ </div>
+</div>
+<div id="lbkbAcmtViewer" class="lbkb-acmt-viewer hidden" role="dialog" aria-modal="true"><button type="button" class="btn secondary" id="lbkbAcmtViewerClose">TUTUP</button><img id="lbkbAcmtViewerImage" alt="Foto ACMT diperbesar"></div>
+<script>
+// INTEGRASI GALERI FOTO ACMT - MASTER LBKB (bridge terpisah dari MONITORING LPB)
+(()=>{
+ const APP_ORIGIN='https://master-lbkb.ptps-sendangharjo01.workers.dev';
+ const CHANNEL='MASTER_LBKB_ACMT_GALLERY_V1';
+ const $g=id=>document.getElementById(id);
+ const modal=$g('lbkbAcmtGalleryModal'),grid=$g('lbkbAcmtGrid'),status=$g('lbkbAcmtStatus');
+ let activeRequest='',activeIdpel='',activeBlth='';
+ const send=(type,payload={})=>window.postMessage({channel:CHANNEL,direction:'APP_TO_BRIDGE',type,...payload},APP_ORIGIN);
+ function showModal(idpel,blth){activeIdpel=String(idpel||'').trim();activeBlth=String(blth||'').trim();activeRequest=`${Date.now()}_${Math.random().toString(36).slice(2)}`;$g('lbkbAcmtTitle').textContent='GALERI FOTO ACMT';$g('lbkbAcmtSubtitle').textContent=`IDPEL ${activeIdpel} • BLTH ${activeBlth}`;grid.innerHTML='';status.textContent='Menghubungi tab ACMT…';modal.classList.remove('hidden');send('GET_GALLERY',{requestId:activeRequest,idpel:activeIdpel,blth:activeBlth});}
+ function closeModal(){modal.classList.add('hidden');grid.innerHTML='';activeRequest='';}
+ function showViewer(src){$g('lbkbAcmtViewerImage').src=src;$g('lbkbAcmtViewer').classList.remove('hidden');}
+ function closeViewer(){$g('lbkbAcmtViewer').classList.add('hidden');$g('lbkbAcmtViewerImage').removeAttribute('src');}
+ $g('lbkbAcmtClose').addEventListener('click',closeModal);$g('lbkbAcmtViewerClose').addEventListener('click',closeViewer);$g('lbkbAcmtViewer').addEventListener('click',e=>{if(e.target===$g('lbkbAcmtViewer'))closeViewer();});modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$g('lbkbAcmtViewer').classList.contains('hidden'))closeViewer();else if(!modal.classList.contains('hidden'))closeModal();}});
+ // Delegasi klik: baris BLTH pada riwayat INFO PELANGGAN.
+ $g('pantauanInfoRows').addEventListener('click',e=>{const b=e.target.closest('[data-acmt-blth]');if(!b)return;const blth=String(b.dataset.acmtBlth||'').replace(/[^0-9]/g,'').slice(0,6);if(!/^\d{6}$/.test(blth)){status.textContent='BLTH pada baris ini tidak valid.';return;}showModal(activeIdpelFromPage(),blth);});
+ function activeIdpelFromPage(){const first=document.querySelector('#pantauanInfoHeader .pantauan-info-item b');return String(first?.textContent||'').replace(/\D/g,'').trim();}
+ window.addEventListener('message',e=>{if(e.origin!==APP_ORIGIN||e.data?.channel!==CHANNEL||e.data?.direction!=='BRIDGE_TO_APP')return;const d=e.data;if(d.requestId&&d.requestId!==activeRequest)return;if(d.type==='READY'){if(!modal.classList.contains('hidden'))status.textContent=d.message||'Tab ACMT siap.';return;}if(d.type==='OFFLINE'){if(!modal.classList.contains('hidden'))status.textContent=d.message||'Tab ACMT belum terhubung.';return;}if(d.type==='STATUS'){status.textContent=d.message||'Sedang mengambil foto…';return;}if(d.type==='ERROR'){status.textContent=d.message||'Terjadi kesalahan saat mengambil foto.';return;}if(d.type==='GALLERY'){grid.innerHTML='';status.textContent=d.message||'';if(!Array.isArray(d.photos)||!d.photos.length)return;d.photos.forEach((p,i)=>{if(String(p.idpel)!==activeIdpel||String(p.blth)!==activeBlth||!String(p.dataUrl||'').startsWith('data:image/'))return;const card=document.createElement('button');card.type='button';card.className='lbkb-acmt-photo';const img=document.createElement('img');img.src=p.dataUrl;img.alt=`Photo ${i+1}`;const label=document.createElement('span');label.textContent=`Photo ${i+1}`;card.append(img,label);card.addEventListener('click',()=>showViewer(p.dataUrl));grid.append(card);});if(!grid.children.length)status.textContent='Foto tidak ditemukan atau tidak dapat ditampilkan untuk IDPEL dan BLTH ini.';}});
+})();
+</script></body></html>
