@@ -85,7 +85,7 @@
 <div id="pantauan-rekap" class="card"><div class="tablewrap"><table class="pantauan-table"><thead><tr><th>JENIS PANTAUAN</th><th>JUMLAH TEMUAN</th><th>REKAP PER PETUGAS</th><th>DETAIL PELANGGAN</th></tr></thead><tbody id="pantauanRekapRows"></tbody></table></div></div>
 <div id="pantauan-petugas" class="card hidden"><div class="row" style="justify-content:space-between;margin-bottom:10px"><b id="pantauanPetugasTitle">REKAP PER PETUGAS</b><button class="btn secondary" id="backPantauanRekap">Kembali ke Rekap Pantauan</button></div><div class="tablewrap"><table class="pantauan-table"><thead id="pantauanPetugasHead"></thead><tbody id="pantauanPetugasRows"></tbody></table></div></div>
 <div id="pantauan-detail" class="card hidden"><div class="row" style="justify-content:space-between;margin-bottom:10px"><b id="pantauanDetailTitle">DETAIL PELANGGAN</b><button class="btn secondary" id="backPantauanFromDetail">Kembali</button></div><div class="row" style="margin-bottom:10px"><div style="flex:1;min-width:180px"><label>PENCARIAN</label><input id="pantauanSearch" class="field" placeholder="Cari IDPEL / nama / petugas / RBM"></div><div><label>JUMLAH TAMPIL</label><select id="pantauanPageSize" class="field"><option>10</option><option>50</option><option>100</option></select></div></div><div class="pantauan-sort-panel" id="pantauanSortPanel"><div class="pantauan-sort-head"><b>URUTKAN DATA</b><button type="button" class="btn secondary" id="addPantauanSort">+ Kriteria</button><button type="button" class="btn secondary" id="clearPantauanSort">Hapus Urutan</button><button type="button" class="btn secondary" id="togglePantauanColumns">Atur Kolom</button></div><div id="pantauanSortCriteria"></div><div id="pantauanColumnPanel" class="pantauan-column-panel hidden"><div class="pantauan-column-actions"><b>TAMPILKAN KOLOM</b><button type="button" class="btn secondary" id="pantauanColumnsAll">Centang Semua</button><button type="button" class="btn secondary" id="pantauanColumnsNone">Kosongkan Semua</button></div><div id="pantauanColumnChecks" class="pantauan-column-checks"></div></div></div><div class="pantauan-filter-toolbar"><span id="pantauanFilterStatus" class="muted small">Tidak ada filter kolom aktif</span><button type="button" class="btn secondary" id="clearPantauanFilters" disabled>Hapus Semua Filter</button></div><div class="tablewrap"><table class="pantauan-table"><thead id="pantauanDetailHead"></thead><tbody id="pantauanDetailRows"></tbody></table></div><div class="pager"><span id="pantauanDetailInfo" class="muted small"></span><button class="btn secondary" id="pantauanDetailPrev">‹</button><button class="btn secondary" id="pantauanDetailNext">›</button></div></div>
-<div id="pantauan-info" class="card hidden"><div class="row" style="justify-content:space-between;margin-bottom:12px"><b>INFO PELANGGAN</b><button class="btn secondary" id="backPantauanFromInfo">Kembali ke Detail Pelanggan</button></div><div id="pantauanInfoHeader" class="pantauan-info-grid"></div><div style="margin:12px 0 7px;font-weight:700;font-size:12px">RIWAYAT HASIL BACA</div><div class="tablewrap"><table class="pantauan-table"><thead><tr><th>BLTH (PERIODE)</th><th>KODE BACA</th><th>KETERANGAN KODE BACA</th><th>STAND METER</th><th>STAND BACA</th><th>PEMKWH</th><th>JAM NYALA</th></tr></thead><tbody id="pantauanInfoRows"></tbody></table></div><div class="muted small" id="pantauanInfoCount" style="margin-top:8px"></div></div>
+<div id="pantauan-info" class="card hidden"><div class="row" style="justify-content:space-between;margin-bottom:12px"><b>INFO PELANGGAN</b><button class="btn secondary" id="backPantauanFromInfo">Kembali</button></div><div class="row" style="gap:8px;align-items:end;margin-bottom:12px"><div style="flex:1;min-width:220px"><label for="pantauanInfoSearch">CARI IDPEL / NAMA PELANGGAN</label><input id="pantauanInfoSearch" class="field" placeholder="Masukkan IDPEL atau nama pelanggan"></div><button class="btn" id="pantauanInfoSearchBtn" type="button">Cari Pelanggan</button></div><div id="pantauanInfoSearchResults" class="hidden" style="margin:0 0 12px;border:1px solid #d5e0e8;border-radius:8px;max-height:220px;overflow:auto"></div><div id="pantauanInfoHeader" class="pantauan-info-grid"></div><div style="margin:12px 0 7px;font-weight:700;font-size:12px">RIWAYAT HASIL BACA</div><div class="tablewrap"><table class="pantauan-table"><thead><tr><th>BLTH (PERIODE)</th><th>KODE BACA</th><th>KETERANGAN KODE BACA</th><th>STAND METER</th><th>STAND BACA</th><th>PEMKWH</th><th>JAM NYALA</th></tr></thead><tbody id="pantauanInfoRows"></tbody></table></div><div class="muted small" id="pantauanInfoCount" style="margin-top:8px"></div></div>
 <div id="pantauan-setting" class="card hidden"><h3 style="margin-top:0">PENGATURAN PARAMETER NILAI STAND</h3><p class="muted small">Persentase kenaikan dan penurunan dibandingkan dengan rata-rata PEMKWH dari jumlah periode sebelumnya yang Anda tentukan. Periode aktif tidak ikut dihitung. Nilai persentase tidak dibatasi maksimum.</p><div class="row"><div><label>JUMLAH PERIODE RATA-RATA PERSENTASE</label><input id="pantauanNilaiStandPeriods" class="field" type="number" min="1" step="1" style="width:190px"></div><div><label>NAIK DI ATAS (%)</label><input id="pantauanNaik" class="field" type="number" min="0" step="any" style="width:150px"></div><div><label>TURUN DI BAWAH (%)</label><input id="pantauanTurun" class="field" type="number" min="0" step="any" style="width:150px"></div><div><label>MINIMAL PERIODE POLA BOLAK-BALIK LBKB</label><input id="pantauanMinLbkbPeriods" class="field" type="number" min="3" max="36" step="1" style="width:170px"></div><button class="btn" id="savePantauanSettings">Simpan Parameter</button></div><div class="notice" style="margin-top:12px;margin-bottom:0">Contoh: kenaikan 100% berarti PEMKWH lebih dari dua kali rata-rata sebelumnya. Penurunan 50% berarti PEMKWH kurang dari setengah rata-rata sebelumnya. RUBAH LBKB hanya dihitung jika sejumlah periode terakhir membentuk pola bolak-balik yang konsisten, misalnya A → F → A → F. Pola seperti Z → Z → Z → A tidak dihitung. Minimal 3 periode.</div></div>
 </section>
 <div class="footer">MASTER LBKB • Data disimpan lokal pada browser/perangkat ini. Lakukan Backup Data secara berkala agar data aman.</div></div></main></div>
@@ -314,9 +314,29 @@ function renderPantauanDetail(staff='',rbm=''){
  $('pantauanDetailHead').querySelectorAll('[data-pt-excel-filter]').forEach(btn=>btn.onclick=()=>openPantauanColumnPopup(btn.dataset.ptExcelFilter,btn,rows));
 }
 
-function openPantauanInfo(id){const clean=String(id||'').trim();if(!clean)return;pantauanInfoBackReturn=pantauanReturn||'rekap';pantauanInfoId=clean;pushNavHistory();pantauanReturn='detail';pantauanMode='info';['rekap','petugas','detail','setting','info'].forEach(x=>$('pantauan-'+x).classList.toggle('hidden',x!=='info'));document.querySelectorAll('[data-ptnav]').forEach(b=>b.classList.toggle('active',b.dataset.ptnav==='info'));renderPantauanInfo();}
+function openPantauanInfo(id=''){
+ const clean=String(id||'').trim();
+ pantauanInfoBackReturn=(pantauanMode==='detail'||pantauanMode==='petugas')?pantauanMode:'rekap';
+ pantauanInfoId=clean;
+ pushNavHistory();
+ pantauanMode='info';
+ ['rekap','petugas','detail','setting','info'].forEach(x=>$('pantauan-'+x).classList.toggle('hidden',x!=='info'));
+ document.querySelectorAll('[data-ptnav]').forEach(b=>b.classList.toggle('active',b.dataset.ptnav==='info'));
+ $('pantauanInfoSearch').value=clean;
+ $('pantauanInfoSearchResults').classList.add('hidden');
+ $('pantauanInfoSearchResults').innerHTML='';
+ renderPantauanInfo();
+ if(!clean)$('pantauanInfoSearch').focus();
+}
 function renderPantauanInfo(){
- const id=String(pantauanInfoId||'').trim();const history=allRows.filter(r=>String(r.idpel||'').trim()===id).sort((a,b)=>String(b.period||'').localeCompare(String(a.period||'')));
+ const id=String(pantauanInfoId||'').trim();
+ if(!id){
+  $('pantauanInfoHeader').innerHTML='<div class="muted small">Cari IDPEL atau nama pelanggan untuk menampilkan identitas dan riwayat hasil baca.</div>';
+  $('pantauanInfoRows').innerHTML='<tr><td colspan="7">Cari IDPEL atau nama pelanggan untuk menampilkan riwayat.</td></tr>';
+  $('pantauanInfoCount').textContent='';
+  return;
+ }
+ const history=allRows.filter(r=>String(r.idpel||'').trim()===id).sort((a,b)=>String(b.period||'').localeCompare(String(a.period||'')));
  const latest=history[0]||{};const pickLatest=k=>{const found=history.find(r=>r[k]!==undefined&&r[k]!==null&&String(r[k]).trim()!=='');return found?found[k]:'';};
  const fields=[['IDPEL',id],['NAMA',pickLatest('nama')],['TARIF',pickLatest('tarif')],['DAYA',pickLatest('daya')],['ALAMAT',pickLatest('alamat')],['RBM',String(pickLatest('kodeRbm')||'').slice(-1)],['USER PETUGAS',pickLatest('staff')],['NAMA PETUGAS',pickLatest('staffName')]];
  $('pantauanInfoHeader').innerHTML=fields.map(([label,value])=>`<div class="pantauan-info-item"><span>${label}</span><b>${esc(value||'-')}</b></div>`).join('');
@@ -592,7 +612,7 @@ $('excelFile').onchange=async e=>{const files=[...(e.target.files||[])];if(!file
 $('processImport').onclick=async()=>{if(!pendingRows.length)return;let b=$('processImport');b.disabled=true;b.textContent='Memproses...';try{const result=await putMany(pendingRows);await reload();$('importModal').classList.add('hidden');$('excelFile').value='';pendingRows=[];toast(`Impor selesai: ${result.added.toLocaleString('id-ID')} data baru ditambahkan, ${result.skipped.toLocaleString('id-ID')} data duplikat dilewati.`)}catch(e){toast('Impor gagal: '+e.message)}finally{b.disabled=false;b.textContent='Proses Impor'}};
 async function reload(){allRows=await getAll();refreshPeriods();renderData();if(activePage==='rekap')renderRekap();if(activePage==='monitoring')renderMonitoring();if(activePage==='pantauan')renderPantauan();if(activePage==='ambilfoto')setLbkbSelectedRekap(lbkbSelectedRekap.period,lbkbSelectedRekap.code,lbkbSelectedRekap.kind)}
 $('openImport').onclick=()=>{$('excelFile').value='';$('importPreview').textContent='';$('processImport').disabled=true;$('importModal').classList.remove('hidden')};['closeImport','cancelImport'].forEach(id=>$(id).onclick=()=>$('importModal').classList.add('hidden'));document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{const target=b.dataset.page,wasPantauan=activePage==='pantauan';showPage(target);if(target==='pantauan')openPantauanSub('rekap',pantauanKind,'rekap','','',wasPantauan)});
- document.querySelectorAll('[data-ptnav]').forEach(b=>b.onclick=()=>{const alreadyPantauan=activePage==='pantauan';if(!alreadyPantauan)showPage('pantauan');if(b.dataset.ptnav==='info'){if(pantauanInfoId)openPantauanSub('info',pantauanKind,'detail','','',alreadyPantauan);else toast('Pilih IDPEL dari tabel Detail Pelanggan terlebih dahulu.');}else openPantauanSub(b.dataset.ptnav,pantauanKind,'rekap','','',alreadyPantauan)});
+ document.querySelectorAll('[data-ptnav]').forEach(b=>b.onclick=()=>{const alreadyPantauan=activePage==='pantauan';if(!alreadyPantauan)showPage('pantauan');if(b.dataset.ptnav==='info'){openPantauanInfo('');}else openPantauanSub(b.dataset.ptnav,pantauanKind,'rekap','','',alreadyPantauan)});
  $('pantauanNavToggle').onclick=()=>{const sub=$('pantauanSubnav');sub.classList.toggle('collapsed');$('pantauanNavToggle').textContent=sub.classList.contains('collapsed')?'▸':'▾'};
  let sidebarMode='auto'; // 'auto' = mengikuti kursor tepi, 'locked' = terkunci terbuka
  const sidebarOpen=()=>!$('appShell').classList.contains('sidebar-collapsed');
@@ -618,7 +638,30 @@ $('openImport').onclick=()=>{$('excelFile').value='';$('importPreview').textCont
  $('pantauanRekapRows').addEventListener('click',e=>{const a=e.target.closest('[data-open-staff]'),b=e.target.closest('[data-open-detail]');if(a)openPantauanSub('petugas',a.dataset.openStaff);if(b)openPantauanSub('detail',b.dataset.openDetail)});
  $('pantauanPetugasRows').addEventListener('click',e=>{const b=e.target.closest('[data-staff]');if(b)openPantauanSub('detail',pantauanKind,'petugas',b.dataset.staff,b.dataset.rbm)});
  $('pantauanDetailRows').addEventListener('click',e=>{const b=e.target.closest('[data-info-id]');if(b)openPantauanInfo(b.dataset.infoId)});
- $('backPantauanFromInfo').onclick=()=>openPantauanSub('detail',pantauanKind,pantauanInfoBackReturn,pantauanStaffFilter,pantauanRbmFilter);
+ $('backPantauanFromInfo').onclick=()=>openPantauanSub(pantauanInfoBackReturn||'rekap',pantauanKind,pantauanInfoBackReturn||'rekap',pantauanStaffFilter,pantauanRbmFilter);
+ function searchPantauanInfoCustomers(){
+  const q=String($('pantauanInfoSearch').value||'').trim().toLowerCase(),box=$('pantauanInfoSearchResults');
+  if(!q){box.classList.add('hidden');box.innerHTML='';return;}
+  const exact=allRows.find(r=>String(r.idpel||'').trim().toLowerCase()===q);
+  if(exact){openPantauanInfo(exact.idpel);return;}
+  const found=new Map();
+  for(const r of allRows){
+   const id=String(r.idpel||'').trim(),name=String(r.nama||'').trim();
+   if(id&&(id.toLowerCase().includes(q)||name.toLowerCase().includes(q))&&!found.has(id)){
+    found.set(id,{id,nama:name,tarif:r.tarif||'',daya:r.daya||''});
+   }
+  }
+  const rows=[...found.values()].slice(0,50);
+  if(!rows.length){box.innerHTML='<div style="padding:10px 12px;color:#64748b">Pelanggan tidak ditemukan.</div>';box.classList.remove('hidden');return;}
+  if(rows.length===1){openPantauanInfo(rows[0].id);return;}
+  box.innerHTML=rows.map(r=>`<button type="button" data-info-search-id="${esc(r.id)}" style="display:flex;width:100%;text-align:left;gap:12px;align-items:center;padding:9px 12px;border:0;border-bottom:1px solid #e5e7eb;background:#fff;cursor:pointer"><b>${esc(r.id)}</b><span>${esc(r.nama||'-')}</span><span class="muted small">${esc(r.tarif)} ${esc(r.daya)}</span></button>`).join('');
+  box.classList.remove('hidden');
+ }
+ $('pantauanInfoSearchBtn').onclick=searchPantauanInfoCustomers;
+ $('pantauanInfoSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchPantauanInfoCustomers();}});
+ $('pantauanInfoSearchResults').addEventListener('click',e=>{const b=e.target.closest('[data-info-search-id]');if(b)openPantauanInfo(b.dataset.infoSearchId);});
+
+
  $('backPantauanRekap').onclick=()=>openPantauanSub('rekap',pantauanKind);$('backPantauanFromDetail').onclick=()=>openPantauanSub(pantauanReturn==='petugas'?'petugas':'rekap',pantauanKind);
  $('pantauanSearch').oninput=()=>{pantauanDetailPage=1;renderPantauanDetail(pantauanStaffFilter,pantauanRbmFilter)};$('pantauanPageSize').onchange=()=>{pantauanDetailPage=1;renderPantauanDetail(pantauanStaffFilter,pantauanRbmFilter)};$('pantauanDetailPrev').onclick=()=>{pantauanDetailPage=Math.max(1,pantauanDetailPage-1);renderPantauanDetail(pantauanStaffFilter,pantauanRbmFilter)};$('pantauanDetailNext').onclick=()=>{pantauanDetailPage++;renderPantauanDetail(pantauanStaffFilter,pantauanRbmFilter)};
  $('togglePantauanColumns').onclick=()=>{const panel=$('pantauanColumnPanel');panel.classList.toggle('hidden');if(!panel.classList.contains('hidden'))renderPantauanColumnPanel()};
