@@ -640,7 +640,7 @@ loadPantauanSettings();
 
 // INTEGRASI MENU AMBIL FOTO ACMT - BRIDGE KHUSUS MASTER LBKB
 (()=>{
- const APP_ORIGIN='https://master-lbkb.ptps-sendangharjo01.workers.dev',CHANNEL='MASTER_LBKB_ACMT_BULK_PHOTO_V1';
+ const APP_ORIGIN='https://master-lbkb.ptps-sendangharjo01.workers.dev',CHANNEL='MASTER_LBKB_ACMT_BULK_PHOTO_V3';
  const $=id=>document.getElementById(id);let requestId='',connected=false,availableMonths=[];
  const send=(type,payload={})=>window.postMessage({channel:CHANNEL,direction:'APP_TO_BRIDGE',type,...payload},APP_ORIGIN);
  const status=m=>{$('lbkbPhotoStatus').textContent=m||'';};
